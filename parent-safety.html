@@ -1,36 +1,164 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parent Suraksha - Clyxess AI</title>
-<style>body{font-family:sans-serif;background:#f2f6ff;margin:0;color:#222}
-.top{background:#1e40af;color:white;text-align:center;padding:30px 20px}
-.box{max-width:700px;margin:20px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.box h2{color:#1e40af} .box p{font-size:17px;line-height:1.8}
-.photo{width:100%;border-radius:12px;margin:12px 0}
-.btn{display:block;text-align:center;background:#25D366;color:white;padding:15px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px}
-.footer{text-align:center;padding:20px;color:#555}</style></head><body>
-<div class="top"><h1>🛡️ माता-पिता सुरक्षा पेज</h1>
-<p><b>Clyxess AI यानी हमारा उद्देश्य क्या है?</b><br>हमारा उद्देश्य सिर्फ एक है - <b>आपके बच्चे को पढ़ाना, आगे बढ़ाना।</b><br>जरूरत से ज्यादा डेटा लेना हमें पसंद नहीं, इसका हमें कोई मतलब नहीं।</p><p>By Clyxess AI</p></div>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Safety & Trust Center | Clyxess AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter','Noto Sans Devanagari',sans-serif;background:#FFFFFF;color:#0F172A;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .container{max-width:880px;margin:0 auto;padding:0 20px}
 
-<div class="box"><h2>1. बच्चे का असली नाम मत लिखो</h2>
-<img src="img1-chhotu.png" class="photo">
-<p>माता-पिता से निवेदन है, बच्चे का <b>असली नाम मत लिखो।</b> आप कुछ भी नाम लिख दो - <b>छोटू, मोटू, गोलू, गुड़िया, हीरो</b>। जितना कम असली जानकारी होगी, उतना ज्यादा सुरक्षित रहेंगे। ये <b>हमारी जिम्मेदारी</b> है, और <b>आपकी जिम्मेदारी</b> है कि असली नाम मत डालो।</p></div>
+  /* TOP BAR */
+  .topbar{background:#0F172A;color:#fff;padding:10px 0;font-size:13px}
+  .topbar .container{display:flex;justify-content:space-between}
+  .topbar b{color:#38BDF8}
 
-<div class="box"><h2>2. हम क्या लेते हैं? क्या नहीं लेते?</h2>
-<img src="img2-no-document.png" class="photo">
-<p><b>लेते हैं:</b> सिर्फ ईमेल + पासवर्ड। <b>नहीं लेते:</b> आधार, कागज, फोटो, स्कूल, लोकेशन, फोन। <b>हम ट्रैक नहीं करते, डेटा किसी को भेजते नहीं।</b> हमें सिर्फ मतलब है - <b>बच्चा पढ़े, आगे बढ़े।</b></p></div>
+  /* HERO - BYJU'S STYLE */
+  .hero{background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 55%,#0EA5E9 100%);color:white;padding:56px 0 60px;border-radius:0 0 32px 32px}
+  .hero h1{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-0.5px}
+  .hero h1 span{color:#FDE68A}
+  .hero p{font-size:18px;opacity:.92;margin-top:16px;max-width:650px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:18px}
+  .hero-stats{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}
+  .stat{background:white;color:#0F172A;padding:14px 18px;border-radius:14px;min-width:160px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .stat b{font-size:20px;display:block;color:#4F46E5}
+  .stat span{font-size:13px;color:#64748B}
 
-<div class="box"><h2>3. कंट्रोल सिर्फ आपका है</h2>
-<img src="img3-parent-control.png" class="photo">
-<p>आपके बच्चे का डैशबोर्ड = <b>माता-पिता का डैशबोर्ड</b> है। आप ही उसको <b>लॉक, बंद, डिलीट, मिटा</b> सकते हो। हमारा कोई कंट्रोल नहीं।</p></div>
+  /* TRUST STRIP */
+  .trust{display:flex;gap:12px;justify-content:space-between;margin:22px 0;flex-wrap:wrap}
+  .trust div{flex:1;min-width:140px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:14px;text-align:center;font-size:13px;font-weight:600}
+  .trust div span{font-size:22px;display:block;margin-bottom:4px}
 
-<div class="box" style="border:2px solid red;background:#fff1f1"><h2>⚠️ धोखे से बचो - पेमेंट वाला धोखा</h2>
-<img src="img4-fraud.png" class="photo">
-<p><b>कोई भी व्हाट्सऐप पर पेमेंट मांगे तो मत दो!</b> हम व्हाट्सऐप पर कभी पेमेंट नहीं मांगते। हम सिर्फ <b>हमारी वेबसाइट से सब्सक्रिप्शन</b> लेते हैं। अगर कोई बोले "व्हाट्सऐप पर पैसा भेजो" तो वो <b>धोखा</b> है, ब्लॉक कर दो।</p></div>
+  /* SECTION */
+  .section{padding:36px 0 8px}
+  .section h2{font-size:26px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px}
+  .section h2 i{font-style:normal;color:#4F46E5}
+  .section .sub{color:#64748B;font-size:16px;margin-bottom:20px}
+  .card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+  .card p{font-size:17px;color:#334155}
+  .card p b{color:#0F172A}
 
-<div class="box" style="border:2px solid #25D366"><h2>4. डिलीट करना है? 7 दिन में पूरा जीरो</h2>
-<img src="img5-delete-zero.png" class="photo">
-<p>हम <b>7 दिन के अंदर</b> आपका सारा डेटा <b>पूरा जीरो</b> कर देंगे।</p>
-<a class="btn" href="https://wa.me/917647996793?text=Namaste%20Clyxess%20AI%2C%20Mujhe%20mera%20account%20DELETE%20karna%20hai">💬 व्हाट्सऐप पर डिलीट के लिए बोलो - 7647996793</a></div>
+  /* GRID */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .mini{border-radius:16px;padding:18px;border:1px solid #E2E8F0;background:#F8FAFC}
+  .mini b{font-size:16px}
+  .mini p{font-size:14.5px;color:#475569;margin-top:4px}
+  .green{background:#F0FDF4;border-color:#BBF7D0}
+  .red{background:#FEF2F2;border-color:#FECACA}
+  .yellow{background:#FFFBEB;border-color:#FDE68A}
 
-<div class="footer"><b>Clyxess AI का वादा:</b> हमारा उद्देश्य सिर्फ बच्चे को पढ़ाना है, आगे बढ़ाना है।<br><b>याद रखो:</b> असली नाम मत डालो • कागज मत दो • व्हाट्सऐप पर पैसा मत दो<br><br>Made by <b>Clyxess AI</b> • सुरक्षित रहो, खुश रहो 👍</div>
-</body></html>
+  /* IMAGE */
+  .img{width:100%;border-radius:16px;margin:18px 0 4px;border:1px solid #E2E8F0}
+
+  /* CTA */
+  .cta{background:#0F172A;color:white;border-radius:22px;padding:30px;text-align:center;margin:36px 0}
+  .cta h3{font-size:24px}
+  .cta p{opacity:.8;margin:10px 0 20px}
+  .btn-whatsapp{display:inline-block;background:#22C55E;color:white;padding:15px 26px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px}
+  .btn-whatsapp:hover{background:#16A34A}
+
+  /* FOOTER */
+  .footer{text-align:center;padding:28px 0 40px;color:#94A3B8;font-size:13.5px;line-height:1.8}
+  .footer b{color:#334155}
+  @media(max-width:600px){.hero h1{font-size:32px}.grid{grid-template-columns:1fr}.stat{min-width:120px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>Clyxess AI • <b>Parent Trust Center</b></span><span>100% Safe • 100% Transparent</span></div></div>
+
+<div class="hero"><div class="container">
+  <div class="pill">🛡️ VERIFIED • PARENT SAFETY • CLYXESS AI</div>
+  <h1>आपके बच्चे की सुरक्षा,<br><span>हमारी सबसे बड़ी जिम्मेदारी।</span></h1>
+  <p><b>Clyxess AI का उद्देश्य सिर्फ एक है —</b> आपके बच्चे को पढ़ाना, उसे आगे बढ़ाना। जरूरत से ज्यादा डेटा लेना हमें पसंद नहीं, उसका हमें कोई मतलब नहीं।</p>
+  <div class="hero-stats">
+    <div class="stat"><b>0 Data</b><span>Aadhar / Document नहीं लेते</span></div>
+    <div class="stat"><b>100% Control</b><span>सिर्फ माता-पिता के पास</span></div>
+    <div class="stat"><b>7 Days</b><span>में Full Delete - Pura Zero</span></div>
+  </div>
+</div></div>
+
+<div class="container">
+
+  <div class="trust">
+    <div><span>🔒</span>No Tracking</div>
+    <div><span>📄</span>No Documents</div>
+    <div><span>👨‍👩‍👧</span>Parent Control</div>
+    <div><span>✅</span>7 Days Delete</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="section">
+    <h2>01. <i>बच्चे का असली नाम मत लिखें</i></h2>
+    <p class="sub">छोटी सी सावधानी, बड़ी सुरक्षा।</p>
+    <div class="card">
+      <p>माता-पिता से विनम्र निवेदन है, बच्चे का <b>असली नाम न लिखें।</b> आप कोई भी प्यारा नाम लिख सकते हैं — <b>छोटू, मोटू, गोलू, गुड़िया, हीरो।</b></p>
+      <img src="img1-chhotu.png" class="img">
+      <div class="grid">
+        <div class="mini green"><b>✅ क्या करें?</b><p>Nickname लिखें। जितना कम असली जानकारी होगी, उतना ज्यादा सुरक्षित रहेंगे।</p></div>
+        <div class="mini red"><b>❌ क्या न करें?</b><p>असली नाम, स्कूल का नाम, पता कभी न लिखें।</p></div>
+      </div>
+      <p style="margin-top:16px;">यह <b>हमारी जिम्मेदारी</b> है आपको सुरक्षित करना, और <b>आपकी जिम्मेदारी</b> है असली नाम न डालना।</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <h2>02. <i>हम क्या लेते हैं? क्या नहीं लेते?</i></h2>
+    <p class="sub">पूरी पारदर्शिता - कोई छुपा हुआ डेटा नहीं।</p>
+    <div class="card">
+      <img src="img2-no-document.png" class="img">
+      <div class="grid">
+        <div class="mini green"><b>✅ हम लेते हैं</b><p>सिर्फ Email + Password<br>सिर्फ Login Verify के लिए।</p></div>
+        <div class="mini red"><b>❌ हम नहीं लेते</b><p>Aadhar, Document, Photo,<br>School, Location, Phone</p></div>
+      </div>
+      <p style="margin-top:16px;"><b>हम आपको Track नहीं करते। हम आपका Data किसी को भेजते नहीं। हम यह नहीं बोलते कि आपके बच्चे ने Login किया।</b><br>हमें सिर्फ एक चीज़ से मतलब है — <b>आपका बच्चा पढ़े, आगे बढ़े।</b></p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <h2>03. <i>कंट्रोल सिर्फ आपका है</i></h2>
+    <p class="sub">आपका बच्चा, आपका कंट्रोल। हमारा कोई कंट्रोल नहीं।</p>
+    <div class="card">
+      <p>आपके बच्चे का Dashboard = <b>माता-पिता का Dashboard</b> है। आप ही उसे हमेशा के लिए <b>Lock, Disable, Delete</b> कर सकते हैं।</p>
+      <img src="img3-parent-control.png" class="img">
+      <div class="grid">
+        <div class="mini"><b>🔒 Lock</b><p>कभी भी बंद कर सकते हैं</p></div>
+        <div class="mini"><b>🗑️ Delete</b><p>हमेशा के लिए मिटा सकते हैं</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 FRAUD -->
+  <div class="section">
+    <h2>04. <i>धोखे से बचें - पेमेंट वाला धोखा</i></h2>
+    <p class="sub">यह सबसे ज़रूरी बात है। ध्यान से पढ़ें।</p>
+    <div class="card" style="border:1.5px solid #FECACA;background:#FEF2F2">
+      <img src="img4-fraud.png" class="img">
+      <p><b>कोई भी आपको WhatsApp पर पेमेंट मांगे तो मत दीजिए!</b><br>हम WhatsApp पर <b>कभी पेमेंट नहीं मांगते।</b> हमें आपके पेमेंट से कोई मतलब नहीं।</p>
+      <div class="mini yellow" style="margin-top:14px;"><b>⚠️ याद रखें</b><p>हम सिर्फ <b>हमारी Website से Subscription Plan</b> लेते हैं। उसके बाहर कोई पेमेंट नहीं है। अगर कोई बोले "WhatsApp पर पैसा भेजो" तो वह <b>Fraud</b> है, उसे तुरंत Block कर दीजिए।</p></div>
+    </div>
+  </div>
+
+  <!-- DELETE -->
+  <div class="cta">
+    <h3>डिलीट करना है? 7 दिन में पूरा जीरो।</h3>
+    <p>नीचे बटन दबाएं, WhatsApp खुल जाएगा। बस भेजना है। हम 7 दिन के अंदर आपका सारा Data पूरा Zero कर देंगे।</p>
+    <img src="img5-delete-zero.png" class="img" style="border:none;">
+    <a class="btn-whatsapp" href="https://wa.me/917647996793?text=Namaste%20Clyxess%20AI%2C%20Mujhe%20mera%20account%20DELETE%20karna%20hai">💬 WhatsApp पर Delete Request भेजें - 7647996793</a>
+    <p style="font-size:13px;margin-top:14px;opacity:.7">या सीधे WhatsApp करें: 7647996793 • लिखें: "Delete कर दो"</p>
+  </div>
+
+  <div class="footer">
+    <b>Clyxess AI का वादा:</b> हमारा उद्देश्य सिर्फ आपके बच्चे को पढ़ाना है, आगे बढ़ाना है।<br>
+    ज्यादा डेटा लेना हमें पसंद नहीं, उसका हमें कोई मतलब नहीं।<br><br>
+    <b>याद रखें:</b> असली नाम मत डालें • कागज मत दें • WhatsApp पर पैसा मत भेजें<br>
+    Made with Trust by <b>Clyxess AI</b> • Secure Raho, Khush Raho
+  </div>
+
+</div>
+</body>
+</html>
