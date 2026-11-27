@@ -7,40 +7,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter','Noto Sans Devanagari',sans-serif;background:#FFFFFF;color:#0F172A;line-height:1.7;-webkit-font-smoothing:antialiased}
+  body{font-family:'Inter','Noto Sans Devanagari',sans-serif;background:#F8FAFC;color:#1E293B;line-height:1.7;-webkit-font-smoothing:antialiased}
   .container{max-width:880px;margin:0 auto;padding:0 20px}
 
-  /* TOP BAR */
-  .topbar{background:#0F172A;color:#fff;padding:10px 0;font-size:13px}
+  /* TOP BAR - LIGHT */
+  .topbar{background:#FFFFFF;border-bottom:1px solid #E2E8F0;color:#334155;padding:12px 0;font-size:13px}
   .topbar .container{display:flex;justify-content:space-between}
-  .topbar b{color:#38BDF8}
+  .topbar b{color:#4F46E5}
 
-  /* HERO - BYJU'S STYLE */
-  .hero{background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 55%,#0EA5E9 100%);color:white;padding:56px 0 60px;border-radius:0 0 32px 32px}
-  .hero h1{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-0.5px}
-  .hero h1 span{color:#FDE68A}
-  .hero p{font-size:18px;opacity:.92;margin-top:16px;max-width:650px}
-  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:18px}
-  .hero-stats{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}
-  .stat{background:white;color:#0F172A;padding:14px 18px;border-radius:14px;min-width:160px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  /* HERO - LIGHT PROFESSIONAL */
+  .hero{background:linear-gradient(135deg,#EEF2FF 0%,#F5F3FF 50%,#ECFEFF 100%);color:#1E293B;padding:48px 0 48px;border-bottom:1px solid #E2E8F0}
+  .hero h1{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-0.5px;color:#0F172A}
+  .hero h1 span{color:#4F46E5}
+  .hero p{font-size:18px;color:#475569;margin-top:16px;max-width:650px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #DDD6FE;padding:8px 14px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:18px;color:#4F46E5;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .hero-stats{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .stat{background:#FFFFFF;color:#0F172A;padding:14px 18px;border-radius:14px;min-width:160px;box-shadow:0 4px 16px rgba(0,0,0,.05);border:1px solid #E2E8F0}
   .stat b{font-size:20px;display:block;color:#4F46E5}
   .stat span{font-size:13px;color:#64748B}
 
   /* TRUST STRIP */
   .trust{display:flex;gap:12px;justify-content:space-between;margin:22px 0;flex-wrap:wrap}
-  .trust div{flex:1;min-width:140px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:14px;text-align:center;font-size:13px;font-weight:600}
+  .trust div{flex:1;min-width:140px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:14px;text-align:center;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.03)}
   .trust div span{font-size:22px;display:block;margin-bottom:4px}
 
   /* SECTION */
-  .section{padding:36px 0 8px}
-  .section h2{font-size:26px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px}
+  .section{padding:32px 0 8px}
+  .section h2{font-size:26px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;color:#0F172A}
   .section h2 i{font-style:normal;color:#4F46E5}
   .section .sub{color:#64748B;font-size:16px;margin-bottom:20px}
   .card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(15,23,42,.05)}
   .card p{font-size:17px;color:#334155}
   .card p b{color:#0F172A}
-
-  /* GRID */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
   .mini{border-radius:16px;padding:18px;border:1px solid #E2E8F0;background:#F8FAFC}
   .mini b{font-size:16px}
@@ -48,18 +46,13 @@
   .green{background:#F0FDF4;border-color:#BBF7D0}
   .red{background:#FEF2F2;border-color:#FECACA}
   .yellow{background:#FFFBEB;border-color:#FDE68A}
-
-  /* IMAGE */
   .img{width:100%;border-radius:16px;margin:18px 0 4px;border:1px solid #E2E8F0}
 
-  /* CTA */
-  .cta{background:#0F172A;color:white;border-radius:22px;padding:30px;text-align:center;margin:36px 0}
-  .cta h3{font-size:24px}
-  .cta p{opacity:.8;margin:10px 0 20px}
-  .btn-whatsapp{display:inline-block;background:#22C55E;color:white;padding:15px 26px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px}
-  .btn-whatsapp:hover{background:#16A34A}
-
-  /* FOOTER */
+  /* CTA - LIGHT */
+  .cta{background:#FFFFFF;color:#1E293B;border:1.5px solid #C7D2FE;border-radius:22px;padding:30px;text-align:center;margin:36px 0;box-shadow:0 8px 24px rgba(79,70,229,.08)}
+  .cta h3{font-size:24px;color:#0F172A}
+  .cta p{color:#475569;margin:10px 0 20px}
+  .btn-whatsapp{display:inline-block;background:#22C55E;color:white;padding:15px 26px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(34,197,94,.25)}
   .footer{text-align:center;padding:28px 0 40px;color:#94A3B8;font-size:13.5px;line-height:1.8}
   .footer b{color:#334155}
   @media(max-width:600px){.hero h1{font-size:32px}.grid{grid-template-columns:1fr}.stat{min-width:120px}}
@@ -81,7 +74,6 @@
 </div></div>
 
 <div class="container">
-
   <div class="trust">
     <div><span>🔒</span>No Tracking</div>
     <div><span>📄</span>No Documents</div>
@@ -89,7 +81,6 @@
     <div><span>✅</span>7 Days Delete</div>
   </div>
 
-  <!-- 1 -->
   <div class="section">
     <h2>01. <i>बच्चे का असली नाम मत लिखें</i></h2>
     <p class="sub">छोटी सी सावधानी, बड़ी सुरक्षा।</p>
@@ -104,7 +95,6 @@
     </div>
   </div>
 
-  <!-- 2 -->
   <div class="section">
     <h2>02. <i>हम क्या लेते हैं? क्या नहीं लेते?</i></h2>
     <p class="sub">पूरी पारदर्शिता - कोई छुपा हुआ डेटा नहीं।</p>
@@ -114,11 +104,10 @@
         <div class="mini green"><b>✅ हम लेते हैं</b><p>सिर्फ Email + Password<br>सिर्फ Login Verify के लिए।</p></div>
         <div class="mini red"><b>❌ हम नहीं लेते</b><p>Aadhar, Document, Photo,<br>School, Location, Phone</p></div>
       </div>
-      <p style="margin-top:16px;"><b>हम आपको Track नहीं करते। हम आपका Data किसी को भेजते नहीं। हम यह नहीं बोलते कि आपके बच्चे ने Login किया।</b><br>हमें सिर्फ एक चीज़ से मतलब है — <b>आपका बच्चा पढ़े, आगे बढ़े।</b></p>
+      <p style="margin-top:16px;"><b>हम आपको Track नहीं करते। हम आपका Data किसी को भेजते नहीं।</b><br>हमें सिर्फ एक चीज़ से मतलब है — <b>आपका बच्चा पढ़े, आगे बढ़े।</b></p>
     </div>
   </div>
 
-  <!-- 3 -->
   <div class="section">
     <h2>03. <i>कंट्रोल सिर्फ आपका है</i></h2>
     <p class="sub">आपका बच्चा, आपका कंट्रोल। हमारा कोई कंट्रोल नहीं।</p>
@@ -132,24 +121,22 @@
     </div>
   </div>
 
-  <!-- 4 FRAUD -->
   <div class="section">
     <h2>04. <i>धोखे से बचें - पेमेंट वाला धोखा</i></h2>
     <p class="sub">यह सबसे ज़रूरी बात है। ध्यान से पढ़ें।</p>
     <div class="card" style="border:1.5px solid #FECACA;background:#FEF2F2">
       <img src="img4-fraud.png" class="img">
-      <p><b>कोई भी आपको WhatsApp पर पेमेंट मांगे तो मत दीजिए!</b><br>हम WhatsApp पर <b>कभी पेमेंट नहीं मांगते।</b> हमें आपके पेमेंट से कोई मतलब नहीं।</p>
+      <p><b>कोई भी आपको WhatsApp पर पेमेंट मांगे तो मत दीजिए!</b><br>हम WhatsApp पर <b>कभी पेमेंट नहीं मांगते।</b></p>
       <div class="mini yellow" style="margin-top:14px;"><b>⚠️ याद रखें</b><p>हम सिर्फ <b>हमारी Website से Subscription Plan</b> लेते हैं। उसके बाहर कोई पेमेंट नहीं है। अगर कोई बोले "WhatsApp पर पैसा भेजो" तो वह <b>Fraud</b> है, उसे तुरंत Block कर दीजिए।</p></div>
     </div>
   </div>
 
-  <!-- DELETE -->
   <div class="cta">
     <h3>डिलीट करना है? 7 दिन में पूरा जीरो।</h3>
     <p>नीचे बटन दबाएं, WhatsApp खुल जाएगा। बस भेजना है। हम 7 दिन के अंदर आपका सारा Data पूरा Zero कर देंगे।</p>
-    <img src="img5-delete-zero.png" class="img" style="border:none;">
+    <img src="img5-delete-zero.png" class="img">
     <a class="btn-whatsapp" href="https://wa.me/917647996793?text=Namaste%20Clyxess%20AI%2C%20Mujhe%20mera%20account%20DELETE%20karna%20hai">💬 WhatsApp पर Delete Request भेजें - 7647996793</a>
-    <p style="font-size:13px;margin-top:14px;opacity:.7">या सीधे WhatsApp करें: 7647996793 • लिखें: "Delete कर दो"</p>
+    <p style="font-size:13px;margin-top:14px;color:#94A3B8">या सीधे WhatsApp करें: 7647996793 • लिखें: "Delete कर दो"</p>
   </div>
 
   <div class="footer">
@@ -158,7 +145,6 @@
     <b>याद रखें:</b> असली नाम मत डालें • कागज मत दें • WhatsApp पर पैसा मत भेजें<br>
     Made with Trust by <b>Clyxess AI</b> • Secure Raho, Khush Raho
   </div>
-
 </div>
 </body>
 </html>
