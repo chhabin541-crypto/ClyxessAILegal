@@ -1,150 +1,122 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parent Safety & Trust Center | Clyxess AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter','Noto Sans Devanagari',sans-serif;background:#F8FAFC;color:#1E293B;line-height:1.7;-webkit-font-smoothing:antialiased}
-  .container{max-width:880px;margin:0 auto;padding:0 20px}
-
-  /* TOP BAR - LIGHT */
-  .topbar{background:#FFFFFF;border-bottom:1px solid #E2E8F0;color:#334155;padding:12px 0;font-size:13px}
-  .topbar .container{display:flex;justify-content:space-between}
-  .topbar b{color:#4F46E5}
-
-  /* HERO - LIGHT PROFESSIONAL */
-  .hero{background:linear-gradient(135deg,#EEF2FF 0%,#F5F3FF 50%,#ECFEFF 100%);color:#1E293B;padding:48px 0 48px;border-bottom:1px solid #E2E8F0}
-  .hero h1{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-0.5px;color:#0F172A}
-  .hero h1 span{color:#4F46E5}
-  .hero p{font-size:18px;color:#475569;margin-top:16px;max-width:650px}
-  .pill{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #DDD6FE;padding:8px 14px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:18px;color:#4F46E5;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-  .hero-stats{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
-  .stat{background:#FFFFFF;color:#0F172A;padding:14px 18px;border-radius:14px;min-width:160px;box-shadow:0 4px 16px rgba(0,0,0,.05);border:1px solid #E2E8F0}
-  .stat b{font-size:20px;display:block;color:#4F46E5}
-  .stat span{font-size:13px;color:#64748B}
-
-  /* TRUST STRIP */
-  .trust{display:flex;gap:12px;justify-content:space-between;margin:22px 0;flex-wrap:wrap}
-  .trust div{flex:1;min-width:140px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:14px;text-align:center;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-  .trust div span{font-size:22px;display:block;margin-bottom:4px}
-
-  /* SECTION */
-  .section{padding:32px 0 8px}
-  .section h2{font-size:26px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;color:#0F172A}
-  .section h2 i{font-style:normal;color:#4F46E5}
-  .section .sub{color:#64748B;font-size:16px;margin-bottom:20px}
-  .card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(15,23,42,.05)}
-  .card p{font-size:17px;color:#334155}
-  .card p b{color:#0F172A}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-  .mini{border-radius:16px;padding:18px;border:1px solid #E2E8F0;background:#F8FAFC}
-  .mini b{font-size:16px}
-  .mini p{font-size:14.5px;color:#475569;margin-top:4px}
-  .green{background:#F0FDF4;border-color:#BBF7D0}
-  .red{background:#FEF2F2;border-color:#FECACA}
-  .yellow{background:#FFFBEB;border-color:#FDE68A}
-  .img{width:100%;border-radius:16px;margin:18px 0 4px;border:1px solid #E2E8F0}
-
-  /* CTA - LIGHT */
-  .cta{background:#FFFFFF;color:#1E293B;border:1.5px solid #C7D2FE;border-radius:22px;padding:30px;text-align:center;margin:36px 0;box-shadow:0 8px 24px rgba(79,70,229,.08)}
-  .cta h3{font-size:24px;color:#0F172A}
-  .cta p{color:#475569;margin:10px 0 20px}
-  .btn-whatsapp{display:inline-block;background:#22C55E;color:white;padding:15px 26px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(34,197,94,.25)}
-  .footer{text-align:center;padding:28px 0 40px;color:#94A3B8;font-size:13.5px;line-height:1.8}
+  body{font-family:'Inter',sans-serif;background:#F6F7FB;color:#1E293B;line-height:1.6}
+  .container{max-width:900px;margin:0 auto;padding:0 16px 30px}
+  .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 45%,#2563EB 100%);color:white;padding:22px 18px 34px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+  .header:after{content:"";position:absolute;width:220px;height:220px;background:rgba(255,255,255,.12);border-radius:50%;right:-60px;top:-80px}
+  .header:before{content:"";position:absolute;width:160px;height:160px;background:rgba(255,255,255,.08);border-radius:50%;left:-40px;bottom:-80px}
+  .toprow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+  .logo{font-weight:800;font-size:18px}
+  .logo span{background:white;color:#4F46E5;padding:2px 8px;border-radius:8px;margin-left:4px;font-size:12px}
+  .hello{position:relative;z-index:2;margin-top:18px}
+  .hello h1{font-size:32px;line-height:1.2;font-weight:800}
+  .hello h1 span{color:#FDE68A}
+  .hello p{opacity:.9;font-size:15px;margin-top:6px}
+  .search{background:white;border-radius:14px;padding:13px 16px;display:flex;gap:10px;align-items:center;margin-top:18px;position:relative;z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.15);color:#94A3B8;font-size:14px}
+  .search b{color:#4F46E5}
+  .sec-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
+  .sec-title h2{font-size:19px;font-weight:800}
+  .sec-title span{color:#4F46E5;font-size:13px;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border-radius:20px;padding:18px;position:relative;min-height:130px}
+  .card .icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;margin-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .card b{font-size:16px;display:block}
+  .card p{font-size:13.5px;color:#475569;margin-top:3px}
+  .arrow{position:absolute;right:14px;bottom:14px;color:#94A3B8;font-weight:700}
+  .c1{background:#EDE9FE}.c1 .icon{background:#7C3AED}
+  .c2{background:#FEF3C7}.c2 .icon{background:#F59E0B}
+  .c3{background:#DBEAFE}.c3 .icon{background:#2563EB}
+  .c4{background:#DCFCE7}.c4 .icon{background:#16A34A}
+  .c5{background:#FCE7F3}.c5 .icon{background:#DB2777}
+  .c6{background:#FFEDD5}.c6 .icon{background:#EA580C}
+  .big{background:white;border-radius:20px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,.04);margin-top:14px}
+  .big h3{font-size:18px}
+  .big p{font-size:15px;color:#475569;margin-top:6px}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pill-row span{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:100px}
+  .g{background:#DCFCE7;color:#166534}.r{background:#FEE2E2;color:#991B1B}.y{background:#FEF3C7;color:#92400E}.b{background:#DBEAFE;color:#1E40AF}
+  .fraud{background:#FFF1F2;border:1.5px solid #FECACA;border-radius:20px;padding:20px;margin-top:14px}
+  .fraud h3{color:#BE123C}
+  .fraud p{font-size:15px;color:#475569;margin-top:6px}
+  .cta{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:white;border-radius:22px;padding:24px;text-align:center;margin-top:16px}
+  .cta h3{font-size:21px}
+  .cta p{opacity:.9;font-size:14px;margin:8px 0 16px}
+  .btn{background:#22C55E;color:white;padding:14px 22px;border-radius:12px;display:inline-block;text-decoration:none;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .footer{text-align:center;color:#94A3B8;font-size:12.5px;line-height:1.7;padding:18px 0 10px}
   .footer b{color:#334155}
-  @media(max-width:600px){.hero h1{font-size:32px}.grid{grid-template-columns:1fr}.stat{min-width:120px}}
+  @media(max-width:600px){.hello h1{font-size:28px}}
 </style>
 </head>
 <body>
 
-<div class="topbar"><div class="container"><span>Clyxess AI • <b>Parent Trust Center</b></span><span>100% Safe • 100% Transparent</span></div></div>
-
-<div class="hero"><div class="container">
-  <div class="pill">🛡️ VERIFIED • PARENT SAFETY • CLYXESS AI</div>
-  <h1>आपके बच्चे की सुरक्षा,<br><span>हमारी सबसे बड़ी जिम्मेदारी।</span></h1>
-  <p><b>Clyxess AI का उद्देश्य सिर्फ एक है —</b> आपके बच्चे को पढ़ाना, उसे आगे बढ़ाना। जरूरत से ज्यादा डेटा लेना हमें पसंद नहीं, उसका हमें कोई मतलब नहीं।</p>
-  <div class="hero-stats">
-    <div class="stat"><b>0 Data</b><span>Aadhar / Document नहीं लेते</span></div>
-    <div class="stat"><b>100% Control</b><span>सिर्फ माता-पिता के पास</span></div>
-    <div class="stat"><b>7 Days</b><span>में Full Delete - Pura Zero</span></div>
+<div class="header">
+  <div class="toprow"><div class="logo">Clyxess AI <span>PARENT</span></div><div style="font-size:22px">🔔 🛡️</div></div>
+  <div class="hello">
+    <h1>Hello, Parent 👋<br><span>Your Child Is Safe With Us.</span></h1>
+    <p>Your child's safety is our highest responsibility. This page explains everything in a simple and transparent way.</p>
   </div>
-</div></div>
+  <div class="search">🔍 <span>Search Parent Safety... <b>100% Safe & Transparent</b></span></div>
+</div>
 
 <div class="container">
-  <div class="trust">
-    <div><span>🔒</span>No Tracking</div>
-    <div><span>📄</span>No Documents</div>
-    <div><span>👨‍👩‍👧</span>Parent Control</div>
-    <div><span>✅</span>7 Days Delete</div>
+
+  <div class="sec-title"><h2>Quick Access</h2><span>View All ›</span></div>
+
+  <div class="grid">
+    <div class="card c1"><div class="icon">👤</div><b>Use a Nickname</b><p>Use Chhotu, Golu, Hero etc.</p><span class="arrow">›</span></div>
+    <div class="card c2"><div class="icon">📄</div><b>No Documents</b><p>We never ask for Aadhar / Photo</p><span class="arrow">›</span></div>
+    <div class="card c3"><div class="icon">🔒</div><b>Parent Control</b><p>Lock / Delete is in your hands</p><span class="arrow">›</span></div>
+    <div class="card c4"><div class="icon">✅</div><b>7 Days Delete</b><p>Complete data deletion in 7 days</p><span class="arrow">›</span></div>
+    <div class="card c5"><div class="icon">💬</div><b>No Tracking</b><p>We do not track your child</p><span class="arrow">›</span></div>
+    <div class="card c6"><div class="icon">⚠️</div><b>Avoid Fraud</b><p>Never pay on WhatsApp</p><span class="arrow">›</span></div>
   </div>
 
-  <div class="section">
-    <h2>01. <i>बच्चे का असली नाम मत लिखें</i></h2>
-    <p class="sub">छोटी सी सावधानी, बड़ी सुरक्षा।</p>
-    <div class="card">
-      <p>माता-पिता से विनम्र निवेदन है, बच्चे का <b>असली नाम न लिखें।</b> आप कोई भी प्यारा नाम लिख सकते हैं — <b>छोटू, मोटू, गोलू, गुड़िया, हीरो।</b></p>
-      <img src="img1-chhotu.png" class="img">
-      <div class="grid">
-        <div class="mini green"><b>✅ क्या करें?</b><p>Nickname लिखें। जितना कम असली जानकारी होगी, उतना ज्यादा सुरक्षित रहेंगे।</p></div>
-        <div class="mini red"><b>❌ क्या न करें?</b><p>असली नाम, स्कूल का नाम, पता कभी न लिखें।</p></div>
-      </div>
-      <p style="margin-top:16px;">यह <b>हमारी जिम्मेदारी</b> है आपको सुरक्षित करना, और <b>आपकी जिम्मेदारी</b> है असली नाम न डालना।</p>
-    </div>
+  <div class="sec-title"><h2>Parent Safety Details</h2><span>Trust Center</span></div>
+
+  <div class="big">
+    <h3>01. 🧒 Please Do Not Use Your Child's Real Name</h3>
+    <p>We respectfully request parents <b>not to enter the child's real name.</b> You can use any nickname you like — <b>Chhotu, Motu, Golu, Gudiya, Hero.</b></p>
+    <div class="pill-row"><span class="g">✅ Use Nickname</span><span class="r">❌ Do Not Use Real Name</span><span class="y">❌ Do Not Use School Name</span></div>
   </div>
 
-  <div class="section">
-    <h2>02. <i>हम क्या लेते हैं? क्या नहीं लेते?</i></h2>
-    <p class="sub">पूरी पारदर्शिता - कोई छुपा हुआ डेटा नहीं।</p>
-    <div class="card">
-      <img src="img2-no-document.png" class="img">
-      <div class="grid">
-        <div class="mini green"><b>✅ हम लेते हैं</b><p>सिर्फ Email + Password<br>सिर्फ Login Verify के लिए।</p></div>
-        <div class="mini red"><b>❌ हम नहीं लेते</b><p>Aadhar, Document, Photo,<br>School, Location, Phone</p></div>
-      </div>
-      <p style="margin-top:16px;"><b>हम आपको Track नहीं करते। हम आपका Data किसी को भेजते नहीं।</b><br>हमें सिर्फ एक चीज़ से मतलब है — <b>आपका बच्चा पढ़े, आगे बढ़े।</b></p>
-    </div>
+  <div class="big">
+    <h3>02. 📦 What Do We Collect? What Do We Not Collect?</h3>
+    <p>We collect <b>only Email + Password</b> — only for login verification. <b>We do not collect Aadhar, Documents, Photos, School Name, Location, or Phone Number.</b></p>
+    <div class="pill-row"><span class="b">Email Only</span><span class="g">No Aadhar</span><span class="g">No Photo</span><span class="g">No Location</span></div>
+    <p style="margin-top:10px;">We <b>do not track you. We do not share your data with anyone.</b> Our only purpose is — <b>Your child learns and grows.</b></p>
   </div>
 
-  <div class="section">
-    <h2>03. <i>कंट्रोल सिर्फ आपका है</i></h2>
-    <p class="sub">आपका बच्चा, आपका कंट्रोल। हमारा कोई कंट्रोल नहीं।</p>
-    <div class="card">
-      <p>आपके बच्चे का Dashboard = <b>माता-पिता का Dashboard</b> है। आप ही उसे हमेशा के लिए <b>Lock, Disable, Delete</b> कर सकते हैं।</p>
-      <img src="img3-parent-control.png" class="img">
-      <div class="grid">
-        <div class="mini"><b>🔒 Lock</b><p>कभी भी बंद कर सकते हैं</p></div>
-        <div class="mini"><b>🗑️ Delete</b><p>हमेशा के लिए मिटा सकते हैं</p></div>
-      </div>
-    </div>
+  <div class="big">
+    <h3>03. 🔐 Complete Control Is With You</h3>
+    <p>Your child's dashboard is <b>your dashboard.</b> Only you can <b>Lock, Disable, or Permanently Delete</b> it at any time. We have no control over it.</p>
   </div>
 
-  <div class="section">
-    <h2>04. <i>धोखे से बचें - पेमेंट वाला धोखा</i></h2>
-    <p class="sub">यह सबसे ज़रूरी बात है। ध्यान से पढ़ें।</p>
-    <div class="card" style="border:1.5px solid #FECACA;background:#FEF2F2">
-      <img src="img4-fraud.png" class="img">
-      <p><b>कोई भी आपको WhatsApp पर पेमेंट मांगे तो मत दीजिए!</b><br>हम WhatsApp पर <b>कभी पेमेंट नहीं मांगते।</b></p>
-      <div class="mini yellow" style="margin-top:14px;"><b>⚠️ याद रखें</b><p>हम सिर्फ <b>हमारी Website से Subscription Plan</b> लेते हैं। उसके बाहर कोई पेमेंट नहीं है। अगर कोई बोले "WhatsApp पर पैसा भेजो" तो वह <b>Fraud</b> है, उसे तुरंत Block कर दीजिए।</p></div>
-    </div>
+  <div class="fraud">
+    <h3>04. 🚨 Stay Safe From Fraud - Payment Warning</h3>
+    <p><b>If anyone asks you for payment on WhatsApp, please do not pay.</b> We <b>never ask for payment on WhatsApp.</b> We accept payments <b>only through our official Website Subscription Plans.</b> There is no payment outside of that. If someone says "Send money on WhatsApp", that is <b>Fraud</b> — please block them immediately.</p>
   </div>
 
   <div class="cta">
-    <h3>डिलीट करना है? 7 दिन में पूरा जीरो।</h3>
-    <p>नीचे बटन दबाएं, WhatsApp खुल जाएगा। बस भेजना है। हम 7 दिन के अंदर आपका सारा Data पूरा Zero कर देंगे।</p>
-    <img src="img5-delete-zero.png" class="img">
-    <a class="btn-whatsapp" href="https://wa.me/917647996793?text=Namaste%20Clyxess%20AI%2C%20Mujhe%20mera%20account%20DELETE%20karna%20hai">💬 WhatsApp पर Delete Request भेजें - 7647996793</a>
-    <p style="font-size:13px;margin-top:14px;color:#94A3B8">या सीधे WhatsApp करें: 7647996793 • लिखें: "Delete कर दो"</p>
+    <h3>Want to Delete? Fully Deleted in 7 Days.</h3>
+    <p>Tap the button below, WhatsApp will open. Just send the message. We will permanently delete all your data within 7 days.</p>
+    <a class="btn" href="https://wa.me/917647996793?text=Hello%20Clyxess%20AI%2C%20I%20want%20to%20DELETE%20my%20account">💬 Request Delete on WhatsApp - 7647996793</a>
+    <p style="font-size:12px;margin-top:10px;opacity:.8">Or simply type: "Please delete my account"</p>
   </div>
 
   <div class="footer">
-    <b>Clyxess AI का वादा:</b> हमारा उद्देश्य सिर्फ आपके बच्चे को पढ़ाना है, आगे बढ़ाना है।<br>
-    ज्यादा डेटा लेना हमें पसंद नहीं, उसका हमें कोई मतलब नहीं।<br><br>
-    <b>याद रखें:</b> असली नाम मत डालें • कागज मत दें • WhatsApp पर पैसा मत भेजें<br>
-    Made with Trust by <b>Clyxess AI</b> • Secure Raho, Khush Raho
+    <b>Our Promise at Clyxess AI:</b> Our mission is only to teach your child and help them grow.<br>
+    We do not believe in collecting unnecessary data. It has no value to us.<br>
+    <b>Remember:</b> Do not enter real name • Do not share documents • Do not pay on WhatsApp<br>
+    Built with Trust by <b>Clyxess AI</b> • Stay Secure, Stay Happy
   </div>
+
 </div>
 </body>
 </html>
