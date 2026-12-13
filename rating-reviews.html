@@ -1,332 +1,346 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ratings & Reviews | Clyxess AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-    *{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:'Inter',sans-serif;background:#F6F7FB;color:#111827;line-height:1.5;}
-    
-    /* Header Style (Same as your screenshot) */
-    .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 100%);padding:40px 20px;color:white;text-align:center;border-radius:0 0 20px 20px;}
-    .header h1{font-size:32px;font-weight:800;margin-bottom:10px;}
-    .header p{opacity:0.9;font-size:15px;}
-    
-    /* Main Container */
-    .container{max-width:1000px;margin:-30px auto 40px;padding:0 20px;}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-    @media(max-width:768px){.grid-2{grid-template-columns:1fr;}}
+import streamlit as st
+import streamlit.components.v1 as components
 
-    /* Card Style */
-    .card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 6px rgba(0,0,0,0.05);margin-bottom:20px;}
-    .card-title{font-size:18px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+def render_review_section():
+    # 1. Streamlit Secrets se keys uthana
+    try:
+        SUPABASE_URL = st.secrets["SUPABASE_URL"]
+        SUPABASE_ANON_KEY = st.secrets["SUPABASE_ANON_KEY"]
+    except:
+        st.error("⚠️ Supabase URL ya Key Streamlit Secrets mein nahi mili.")
+        return
 
-    /* Rating Summary Bars */
-    .rating-row{display:flex;align-items:center;gap:15px;margin-bottom:12px;font-size:14px;font-weight:600;}
-    .bar-bg{flex:1;background:#E5E7EB;height:8px;border-radius:4px;overflow:hidden;}
-    .bar-fill{height:100%;border-radius:4px;}
-    .bar-fill.c5{background:#F59E0B;width:48.7%;}
-    .bar-fill.c4{background:#10B981;width:41.2%;}
-    .bar-fill.c3{background:#3B82F6;width:4.4%;}
-    .bar-fill.c2{background:#8B5CF6;width:1.2%;}
-    .bar-fill.c1{background:#EF4444;width:0.5%;}
-    .rating-count{width:80px;text-align:right;color:#6B7280;font-size:13px;}
+    # 2. HTML Code (F-string ka use kiya hai taaki keys direct inject ho jayein)
+    html_code = f"""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratings & Reviews | Clyxess AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        *{{margin:0;padding:0;box-sizing:border-box;}}
+        body{{font-family:'Inter',sans-serif;background:#F6F7FB;color:#111827;line-height:1.5; overflow-x: hidden;}}
+        .header{{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 100%);padding:40px 20px;color:white;text-align:center;border-radius:0 0 20px 20px;}}
+        .header h1{{font-size:32px;font-weight:800;margin-bottom:10px;color:#ffffff;}}
+        .header p{{color: #ffffff; font-size: 12px; display: inline-block; border-bottom: 3px solid #10B981; padding-bottom: 5px; font-weight: 500; white-space: nowrap; margin-bottom: 15px;}}
+        .header .subtitle {{color: #ffffff; font-size: 13px; display: block; font-weight: 400;}}
+        @media(max-width:600px){{ .header p {{ white-space: normal; font-size: 11px; }} }}
+        .container{{max-width:1000px;margin:20px auto 40px;padding:0 20px;}}
+        .grid-2{{display:grid;grid-template-columns:1fr 1fr;gap:20px;}}
+        @media(max-width:768px){{.grid-2{{grid-template-columns:1fr;}}}}
+        .card{{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 6px rgba(0,0,0,0.05);margin-bottom:20px;}}
+        .card-title{{font-size:18px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}}
+        .rating-row{{display:flex;align-items:center;gap:15px;margin-bottom:12px;font-size:14px;font-weight:600;}}
+        .bar-bg{{flex:1;background:#E5E7EB;height:8px;border-radius:4px;overflow:hidden;}}
+        .bar-fill{{height:100%;border-radius:4px;width: 0%; transition: width 0.5s ease-in-out;}}
+        .bar-fill.c5{{background:#F59E0B;}}.bar-fill.c4{{background:#10B981;}}.bar-fill.c3{{background:#3B82F6;}}.bar-fill.c2{{background:#8B5CF6;}}.bar-fill.c1{{background:#EF4444;}}
+        .rating-count{{width:80px;text-align:right;color:#6B7280;font-size:13px;}}
+        .avg-card{{background:#FFFBEB;padding:30px;border-radius:16px;text-align:center;border: 2px dashed #F59E0B;}}
+        .avg-card h2{{font-size:56px;color:#F59E0B;margin:10px 0;}}
+        .stars{{color:#F59E0B;font-size:20px;letter-spacing:2px;}}
+        .form-group{{margin-bottom:15px;}}
+        .form-group label{{display:block;font-size:14px;font-weight:600;margin-bottom:5px;}}
+        .form-control{{width:100%;padding:10px 15px;border:1px solid #D1D5DB;border-radius:8px;font-family:'Inter';font-size:14px;outline:none;transition:0.2s;}}
+        .form-control:focus{{border-color:#6D28D9;box-shadow:0 0 0 3px rgba(109,40,217,0.1);}}
+        textarea.form-control{{resize:vertical;min-height:100px;}}
+        .star-rating{{display:flex;gap:10px;flex-direction:row-reverse;justify-content:flex-end;}}
+        .star-rating input{{display:none;}}
+        .star-rating label{{font-size:30px;color:#D1D5DB;cursor:pointer;transition:0.2s;}}
+        .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label{{color:#F59E0B;}}
+        .btn-submit{{background:linear-gradient(90deg,#F59E0B,#EC4899);color:white;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;width:100%;transition:0.2s;margin-top:10px;}}
+        .btn-submit:hover{{opacity:0.9; transform: scale(1.02);}}
+        .review-item{{border-bottom:1px solid #E5E7EB;padding-bottom:15px;margin-bottom:15px;}}
+        .review-item:last-child{{border-bottom:none;}}
+        .review-header{{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}}
+        .user-info{{display:flex;align-items:center;gap:12px;}}
+        .avatar{{width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;color:white;}}
+        .user-name{{font-weight:700;font-size:15px;}}
+        .review-time{{font-size:12px;color:#6B7280;}}
+        .review-text{{font-size:14px;color:#4B5563;margin-bottom:10px;}}
+        .actions{{display:flex;gap:15px;align-items:center;font-size:14px;color:#6B7280;}}
+        .action-btn{{cursor:pointer;display:flex;align-items:center;gap:5px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280; transition: 0.2s;}}
+        .action-btn:hover{{color:#111827;}}
+        .action-btn.active-like{{color:#10B981;}}
+        .action-btn.active-dislike{{color:#EF4444;}}
+        .menu-container{{position:relative;margin-left:auto;}}
+        .menu-btn{{background:none;border:none;font-size:20px;cursor:pointer;color:#6B7280;font-weight:bold;}}
+        .dropdown-menu{{display:none;position:absolute;right:0;top:100%;background:white;box-shadow:0 4px 12px rgba(0,0,0,0.15);border-radius:8px;overflow:hidden;z-index:10;min-width:180px; border: 1px solid #eee;}}
+        .dropdown-menu.show{{display:block;}}
+        .dropdown-item{{display:block;width:100%;padding:10px 15px;text-align:left;background:none;border:none;font-size:13px;cursor:pointer;color:#374151;}}
+        .dropdown-item:hover{{background:#F3F4F6;}}
+        .dropdown-item.delete{{color:#EF4444;font-weight:600;}}
+        .footer{{text-align:center;padding:30px 20px;color:#6B7280;font-size:14px;margin-top:40px;border-top:1px solid #E5E7EB;}}
+        .popup-animation {{position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5); background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 30px 50px; border-radius: 20px; font-size: 24px; font-weight: bold; box-shadow: 0 20px 40px rgba(0,0,0,0.2); opacity: 0; pointer-events: none; z-index: 9999; text-align: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);}}
+        .popup-animation.show {{ opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }}
+    </style>
+    </head>
+    <body>
 
-    /* Average Card */
-    .avg-card{background:#FFFBEB;padding:30px;border-radius:16px;text-align:center;}
-    .avg-card h2{font-size:56px;color:#F59E0B;margin:10px 0;}
-    .stars{color:#F59E0B;font-size:20px;letter-spacing:2px;}
+        <div class="header">
+            <h1>Clyxess AI</h1>
+            <p>Clyxess AI is an India-based artificial intelligence education and skill development platform</p>
+            <div class="subtitle">Share your experience and see what others are saying.</div>
+        </div>
 
-    /* Form Inputs */
-    .form-group{margin-bottom:15px;}
-    .form-group label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;}
-    .form-control{width:100%;padding:10px 15px;border:1px solid #D1D5DB;border-radius:8px;font-family:'Inter';font-size:14px;outline:none;transition:0.2s;}
-    .form-control:focus{border-color:#6D28D9;box-shadow:0 0 0 3px rgba(109,40,217,0.1);}
-    textarea.form-control{resize:vertical;min-height:100px;}
+        <div class="container">
+            <div class="grid-2">
+                <div>
+                    <div class="card">
+                        <div class="card-title">⭐ Rating Summary</div>
+                        <div class="rating-row"><span>5 Stars</span><div class="bar-bg"><div class="bar-fill c5" id="bar5"></div></div><span class="rating-count" id="count5">0 (0%)</span></div>
+                        <div class="rating-row"><span>4 Stars</span><div class="bar-bg"><div class="bar-fill c4" id="bar4"></div></div><span class="rating-count" id="count4">0 (0%)</span></div>
+                        <div class="rating-row"><span>3 Stars</span><div class="bar-bg"><div class="bar-fill c3" id="bar3"></div></div><span class="rating-count" id="count3">0 (0%)</span></div>
+                        <div class="rating-row"><span>2 Stars</span><div class="bar-bg"><div class="bar-fill c2" id="bar2"></div></div><span class="rating-count" id="count2">0 (0%)</span></div>
+                        <div class="rating-row"><span>1 Star</span><div class="bar-bg"><div class="bar-fill c1" id="bar1"></div></div><span class="rating-count" id="count1">0 (0%)</span></div>
+                    </div>
 
-    /* Star Rating Radio Buttons */
-    .star-rating{display:flex;gap:10px;flex-direction:row-reverse;justify-content:flex-end;}
-    .star-rating input{display:none;}
-    .star-rating label{font-size:30px;color:#D1D5DB;cursor:pointer;transition:0.2s;}
-    .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label{color:#F59E0B;}
+                    <div class="card avg-card">
+                        <h3 style="color:#6B7280;font-size:16px;">Average Rating</h3>
+                        <h2 id="avgRating">0.0</h2>
+                        <div class="stars" id="avgStars">☆☆☆☆☆</div>
+                        <p style="color:#6B7280;margin-top:10px;font-size:14px;"><span id="totalReviews">0</span> Total Ratings</p>
+                    </div>
+                </div>
 
-    /* Submit Button */
-    .btn-submit{background:linear-gradient(90deg,#F59E0B,#EC4899);color:white;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;width:100%;transition:0.2s;margin-top:10px;}
-    .btn-submit:hover{opacity:0.9;}
-
-    /* Feedback Cards */
-    .review-item{border-bottom:1px solid #E5E7EB;padding-bottom:15px;margin-bottom:15px;}
-    .review-item:last-child{border-bottom:none;}
-    .review-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
-    .user-info{display:flex;align-items:center;gap:12px;}
-    .avatar{width:45px;height:45px;border-radius:50%;background:#E5E7EB;object-fit:cover;}
-    .user-name{font-weight:700;font-size:15px;}
-    .review-time{font-size:12px;color:#6B7280;}
-    .review-text{font-size:14px;color:#4B5563;margin-bottom:10px;}
-    
-    /* Action Buttons (Like/Dislike/Dots) */
-    .actions{display:flex;gap:15px;align-items:center;font-size:14px;color:#6B7280;}
-    .action-btn{cursor:pointer;display:flex;align-items:center;gap:5px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;}
-    .action-btn:hover{color:#111827;}
-    .action-btn.active-like{color:#10B981;}
-    .action-btn.active-dislike{color:#EF4444;}
-    
-    /* 3 Dots Menu */
-    .menu-container{position:relative;margin-left:auto;}
-    .menu-btn{background:none;border:none;font-size:20px;cursor:pointer;color:#6B7280;font-weight:bold;}
-    .dropdown-menu{display:none;position:absolute;right:0;top:100%;background:white;box-shadow:0 4px 12px rgba(0,0,0,0.15);border-radius:8px;overflow:hidden;z-index:10;min-width:180px;}
-    .dropdown-menu.show{display:block;}
-    .dropdown-item{display:block;width:100%;padding:10px 15px;text-align:left;background:none;border:none;font-size:13px;cursor:pointer;color:#374151;}
-    .dropdown-item:hover{background:#F3F4F6;}
-    .dropdown-item.delete{color:#EF4444;font-weight:600;}
-
-    /* Footer */
-    .footer{text-align:center;padding:30px 20px;color:#6B7280;font-size:14px;margin-top:40px;border-top:1px solid #E5E7EB;}
-</style>
-</head>
-<body>
-
-    <div class="header">
-        <h1>Ratings & Reviews</h1>
-        <p>Share your experience and see what others are saying about Clyxess AI.</p>
-    </div>
-
-    <div class="container">
-        <div class="grid-2">
-            <!-- Rating Summary -->
-            <div>
                 <div class="card">
-                    <div class="card-title">⭐ Rating Summary</div>
-                    <div class="rating-row"><span>5 Stars</span><div class="bar-bg"><div class="bar-fill c5"></div></div><span class="rating-count">989 (48.7%)</span></div>
-                    <div class="rating-row"><span>4 Stars</span><div class="bar-bg"><div class="bar-fill c4"></div></div><span class="rating-count">4.5K (41.2%)</span></div>
-                    <div class="rating-row"><span>3 Stars</span><div class="bar-bg"><div class="bar-fill c3"></div></div><span class="rating-count">50 (4.4%)</span></div>
-                    <div class="rating-row"><span>2 Stars</span><div class="bar-bg"><div class="bar-fill c2"></div></div><span class="rating-count">16 (1.2%)</span></div>
-                    <div class="rating-row"><span>1 Star</span><div class="bar-bg"><div class="bar-fill c1"></div></div><span class="rating-count">8 (0.5%)</span></div>
-                </div>
-
-                <div class="card avg-card">
-                    <h3 style="color:#6B7280;font-size:16px;">Average Rating</h3>
-                    <h2>4.3</h2>
-                    <div class="stars">★★★★☆</div>
-                    <p style="color:#6B7280;margin-top:10px;font-size:14px;">50 Total Ratings</p>
+                    <div class="card-title">📝 Add a Review</div>
+                    <form id="reviewForm">
+                        <div class="form-group">
+                            <label>Your Rating</label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
+                                <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+                                <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+                                <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+                                <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="userName" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Review</label>
+                            <textarea id="userReview" class="form-control" placeholder="Write your review..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Submit Review 🚀</button>
+                    </form>
                 </div>
             </div>
 
-            <!-- Add Review Form -->
             <div class="card">
-                <div class="card-title">📝 Add a Review</div>
-                <form id="reviewForm">
-                    <div class="form-group">
-                        <label>Your Rating</label>
-                        <div class="star-rating">
-                            <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
-                            <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
-                            <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
-                            <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
-                            <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Name</label>
-                        <input type="text" id="userName" class="form-control" placeholder="Enter your name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Your Review</label>
-                        <textarea id="userReview" class="form-control" placeholder="Write your review..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit">Submit Review 🚀</button>
-                </form>
+                <div class="card-title">💬 Recent Feedbacks</div>
+                <div id="feedbackList">
+                    <p style="text-align:center; color:#94A3B8; padding:20px;">Loading real-time reviews...</p>
+                </div>
             </div>
         </div>
 
-        <!-- Recent Feedbacks -->
-        <div class="card">
-            <div class="card-title">💬 Recent Feedbacks</div>
-            <div id="feedbackList">
+        <div class="footer">© 2026 Clyxess AI. All rights reserved.</div>
+        <div class="popup-animation" id="successPopup">🎉 Thanks for Review! 🎉</div>
+
+        <script>
+            const SUPABASE_URL = "{SUPABASE_URL}";
+            const SUPABASE_ANON_KEY = "{SUPABASE_ANON_KEY}";
+            
+            const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+            let currentUserId = localStorage.getItem('clyxess_user_id');
+            if (!currentUserId) {{
+                currentUserId = 'user_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('clyxess_user_id', currentUserId);
+            }}
+
+            let allReviews = []; 
+            const colors = ['#6D28D9', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#EC4899'];
+
+            async function fetchReviews() {{
+                const {{ data, error }} = await supabaseClient.from('reviews').select('*').order('created_at', {{ ascending: false }});
+                if (error) {{
+                    document.getElementById('feedbackList').innerHTML = '<p style="text-align:center; color:red;">Database connect nahi hua. Check Supabase Keys.</p>';
+                    return;
+                }}
+                allReviews = data;
+                updateRatingUI();
+                renderReviews();
+            }}
+
+            function updateRatingUI() {{
+                let counts = {{ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }};
+                let total = 0;
+                let sum = 0;
+
+                allReviews.forEach(r => {{
+                    counts[r.stars]++;
+                    total++;
+                    sum += r.stars;
+                }});
+
+                for (let i = 1; i <= 5; i++) {{
+                    let percent = total > 0 ? (counts[i] / total) * 100 : 0;
+                    document.getElementById(`bar${{i}}`).style.width = `${{percent}}%`;
+                    document.getElementById(`count${{i}}`).innerText = `${{counts[i]}} (${{percent.toFixed(1)}}%)`;
+                }}
+
+                let avg = total > 0 ? (sum / total).toFixed(1) : "0.0";
+                document.getElementById('avgRating').innerText = avg;
+                document.getElementById('totalReviews').innerText = total;
                 
-                <!-- Sample Review 1 -->
-                <div class="review-item">
-                    <div class="review-header">
-                        <div class="user-info">
-                            <img src="https://i.pravatar.cc/150?img=11" class="avatar" alt="User">
-                            <div>
-                                <div class="user-name">Robert Karmazov</div>
-                                <div class="review-time">2 days ago</div>
-                            </div>
-                        </div>
-                        <div class="stars">★★★★☆</div>
+                let fullStars = Math.floor(avg);
+                let halfStar = (avg - fullStars) >= 0.5 ? 1 : 0;
+                let emptyStars = 5 - fullStars - halfStar;
+                document.getElementById('avgStars').innerText = "★".repeat(fullStars) + (halfStar ? "⯨" : "") + "☆".repeat(emptyStars);
+            }}
+
+            function renderReviews() {{
+                const list = document.getElementById('feedbackList');
+                list.innerHTML = ''; 
+
+                if(allReviews.length === 0) {{
+                    list.innerHTML = '<p style="text-align:center; color:#94A3B8; padding:20px;">No reviews yet. Be the first to add!</p>';
+                    return;
+                }}
+
+                allReviews.forEach(r => {{
+                    let stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+                    let initials = r.name.substring(0, 2).toUpperCase();
+                    let isOwner = (r.user_id === currentUserId); 
+                    
+                    let menuHTML = `
                         <div class="menu-container">
                             <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
                             <div class="dropdown-menu">
-                                <button class="dropdown-item" onclick="alert('Flagged as inappropriate!')">🚩 Flag as inappropriate</button>
-                                <button class="dropdown-item" onclick="alert('Flagged as spam!')">🚫 Flag as spam</button>
-                                <button class="dropdown-item delete" onclick="deleteReview(this)">🗑️ Delete Review</button>
+                                <button class="dropdown-item" onclick="flagReview('inappropriate')">🚩 Flag</button>
+                                <button class="dropdown-item" onclick="flagReview('spam')">🚫 Spam</button>
+                                ${{isOwner ? `<button class="dropdown-item delete" onclick="deleteReview('${{r.id}}')">🗑️ Delete</button>` : ''}}
                             </div>
                         </div>
-                    </div>
-                    <p class="review-text">Auctor magnis proin vitae laoreet ultricies ultricies diam. Sed duis mattis cras lacus donec. Aliquam.</p>
-                    <div class="actions">
-                        <button class="action-btn like-btn" onclick="toggleVote(this, 'like')">👍 <span>12</span></button>
-                        <button class="action-btn dislike-btn" onclick="toggleVote(this, 'dislike')">👎 <span>2</span></button>
-                    </div>
-                </div>
+                    `;
 
-                <!-- Sample Review 2 -->
-                <div class="review-item">
-                    <div class="review-header">
-                        <div class="user-info">
-                            <img src="https://i.pravatar.cc/150?img=12" class="avatar" alt="User">
-                            <div>
-                                <div class="user-name">Robert Karmazov</div>
-                                <div class="review-time">3 days ago</div>
+                    let reviewHTML = `
+                        <div class="review-item" id="review-${{r.id}}">
+                            <div class="review-header">
+                                <div class="user-info">
+                                    <div class="avatar" style="background: ${{r.color || '#4F46E5'}};">${{initials}}</div>
+                                    <div>
+                                        <div class="user-name">${{r.name}} ${{isOwner ? '<span style="font-size:10px; color:#10B981; background:#D1FAE5; padding:2px 6px; border-radius:4px; margin-left:5px;">You</span>' : ''}}</div>
+                                        <div class="review-time">${{new Date(r.created_at).toLocaleDateString()}}</div>
+                                    </div>
+                                </div>
+                                <div class="stars">${{stars}}</div>
+                                ${{menuHTML}}
+                            </div>
+                            <p class="review-text">${{r.text}}</p>
+                            <div class="actions">
+                                <button class="action-btn like-btn ${{r.user_vote === 'like' ? 'active-like' : ''}}" onclick="toggleVote('${{r.id}}', 'like')">
+                                    👍 <span>${{r.likes || 0}}</span>
+                                </button>
+                                <button class="action-btn dislike-btn ${{r.user_vote === 'dislike' ? 'active-dislike' : ''}}" onclick="toggleVote('${{r.id}}', 'dislike')">
+                                    👎 <span>${{r.dislikes || 0}}</span>
+                                </button>
                             </div>
                         </div>
-                        <div class="stars">★★★★★</div>
-                        <div class="menu-container">
-                            <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
-                            <div class="dropdown-menu">
-                                <button class="dropdown-item" onclick="alert('Flagged as inappropriate!')">🚩 Flag as inappropriate</button>
-                                <button class="dropdown-item" onclick="alert('Flagged as spam!')">🚫 Flag as spam</button>
-                                <button class="dropdown-item delete" onclick="deleteReview(this)">🗑️ Delete Review</button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="review-text">Very helpful platform for kids to learn coding. My child loves it!</p>
-                    <div class="actions">
-                        <button class="action-btn like-btn" onclick="toggleVote(this, 'like')">👍 <span>5</span></button>
-                        <button class="action-btn dislike-btn" onclick="toggleVote(this, 'dislike')">👎 <span>0</span></button>
-                    </div>
-                </div>
+                    `;
+                    list.insertAdjacentHTML('beforeend', reviewHTML);
+                }});
+            }}
 
-            </div>
-        </div>
-    </div>
+            document.getElementById('reviewForm').addEventListener('submit', async function(e) {{
+                e.preventDefault();
+                const name = document.getElementById('userName').value;
+                const text = document.getElementById('userReview').value;
+                const rating = document.querySelector('input[name="rating"]:checked');
 
-    <!-- Footer as requested -->
-    <div class="footer">
-        © 2026 Clyxess AI. All rights reserved.
-    </div>
+                if(!rating) {{
+                    alert("Please select a star rating!");
+                    return;
+                }}
 
-    <script>
-        // 1. Submit Form
-        document.getElementById('reviewForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('userName').value;
-            const text = document.getElementById('userReview').value;
-            const rating = document.querySelector('input[name="rating"]:checked');
+                const newReview = {{
+                    user_id: currentUserId,
+                    name: name,
+                    text: text,
+                    stars: parseInt(rating.value),
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    likes: 0,
+                    dislikes: 0,
+                    user_vote: null
+                }};
 
-            if(!rating) {
-                alert("Please select a star rating!");
-                return;
-            }
+                const {{ error }} = await supabaseClient.from('reviews').insert([newReview]);
 
-            const stars = "★".repeat(rating.value) + "☆".repeat(5 - rating.value);
+                if (error) {{
+                    alert("Error submitting review: " + error.message);
+                    return;
+                }}
 
-            // Create new HTML for review
-            const newReviewHTML = `
-                <div class="review-item">
-                    <div class="review-header">
-                        <div class="user-info">
-                            <img src="https://i.pravatar.cc/150?img=13" class="avatar" alt="User">
-                            <div>
-                                <div class="user-name">${name}</div>
-                                <div class="review-time">Just now</div>
-                            </div>
-                        </div>
-                        <div class="stars">${stars}</div>
-                        <div class="menu-container">
-                            <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
-                            <div class="dropdown-menu">
-                                <button class="dropdown-item" onclick="alert('Flagged as inappropriate!')">🚩 Flag as inappropriate</button>
-                                <button class="dropdown-item" onclick="alert('Flagged as spam!')">🚫 Flag as spam</button>
-                                <button class="dropdown-item delete" onclick="deleteReview(this)">🗑️ Delete Review</button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="review-text">${text}</p>
-                    <div class="actions">
-                        <button class="action-btn like-btn" onclick="toggleVote(this, 'like')">👍 <span>0</span></button>
-                        <button class="action-btn dislike-btn" onclick="toggleVote(this, 'dislike')">👎 <span>0</span></button>
-                    </div>
-                </div>
-            `;
+                this.reset();
+                fetchReviews(); 
+                
+                const popup = document.getElementById('successPopup');
+                popup.classList.add('show');
+                setTimeout(() => popup.classList.remove('show'), 2500);
+            }});
 
-            // Add to top of list
-            const list = document.getElementById('feedbackList');
-            list.insertAdjacentHTML('afterbegin', newReviewHTML);
+            async function deleteReview(id) {{
+                if(confirm("Are you sure you want to delete your review?")) {{
+                    const {{ error }} = await supabaseClient.from('reviews').delete().eq('id', id);
+                    if (error) {{
+                        alert("Could not delete review.");
+                        return;
+                    }}
+                    fetchReviews(); 
+                }}
+            }}
 
-            // Reset form
-            this.reset();
-            alert("Review submitted successfully!");
-        });
+            async function toggleVote(id, type) {{
+                let review = allReviews.find(r => r.id == id);
+                if(!review) return;
 
-        // 2. Toggle 3-Dots Menu
-        function toggleMenu(btn) {
-            // Close all other open menus
-            document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                if(menu !== btn.nextElementSibling) menu.classList.remove('show');
-            });
-            // Toggle current
-            btn.nextElementSibling.classList.toggle('show');
-        }
+                let likes = review.likes || 0;
+                let dislikes = review.dislikes || 0;
+                let currentVote = review.user_vote;
 
-        // Close menu when clicking outside
-        window.onclick = function(event) {
-            if (!event.target.matches('.menu-btn')) {
-                document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                    if (menu.classList.contains('show')) {
-                        menu.classList.remove('show');
-                    }
-                });
-            }
-        }
+                if (type === 'like') {{
+                    if (currentVote === 'like') {{ likes--; currentVote = null; }} 
+                    else {{ if (currentVote === 'dislike') dislikes--; likes++; currentVote = 'like'; }}
+                }} else {{
+                    if (currentVote === 'dislike') {{ dislikes--; currentVote = null; }} 
+                    else {{ if (currentVote === 'like') likes--; dislikes++; currentVote = 'dislike'; }}
+                }}
 
-        // 3. Delete Review
-        function deleteReview(btn) {
-            if(confirm("Are you sure you want to delete this review?")) {
-                const reviewItem = btn.closest('.review-item');
-                reviewItem.remove();
-            }
-        }
+                const {{ error }} = await supabaseClient.from('reviews').update({{ likes: likes, dislikes: dislikes, user_vote: currentVote }}).eq('id', id);
 
-        // 4. Like/Dislike Logic
-        function toggleVote(btn, type) {
-            const likeBtn = btn.parentElement.querySelector('.like-btn');
-            const dislikeBtn = btn.parentElement.querySelector('.dislike-btn');
-            const countSpan = btn.querySelector('span');
-            let count = parseInt(countSpan.innerText);
+                if (!error) fetchReviews();
+            }}
 
-            if (type === 'like') {
-                if (btn.classList.contains('active-like')) {
-                    btn.classList.remove('active-like');
-                    count--;
-                } else {
-                    btn.classList.add('active-like');
-                    count++;
-                    if (dislikeBtn.classList.contains('active-dislike')) {
-                        dislikeBtn.classList.remove('active-dislike');
-                        let dc = parseInt(dislikeBtn.querySelector('span').innerText);
-                        dislikeBtn.querySelector('span').innerText = dc - 1;
-                    }
-                }
-            } else {
-                if (btn.classList.contains('active-dislike')) {
-                    btn.classList.remove('active-dislike');
-                    count--;
-                } else {
-                    btn.classList.add('active-dislike');
-                    count++;
-                    if (likeBtn.classList.contains('active-like')) {
-                        likeBtn.classList.remove('active-like');
-                        let lc = parseInt(likeBtn.querySelector('span').innerText);
-                        likeBtn.querySelector('span').innerText = lc - 1;
-                    }
-                }
-            }
-            countSpan.innerText = count;
-        }
-    </script>
-</body>
-</html>
+            function flagReview(type) {{
+                alert(type === 'spam' ? 'Reported as spam!' : 'Reported as inappropriate!');
+            }}
+            function toggleMenu(btn) {{
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {{
+                    if(menu !== btn.nextElementSibling) menu.classList.remove('show');
+                }});
+                btn.nextElementSibling.classList.toggle('show');
+            }}
+            window.onclick = function(event) {{
+                if (!event.target.matches('.menu-btn')) {{
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                }}
+            }}
+
+            fetchReviews();
+        </script>
+    </body>
+    </html>
+    """
+    
+    # HTML Component ko render karein
+    components.html(html_code, height=1200, scrolling=True)
+
+# Jahan dikhana ho, yahan call karein
+if __name__ == "__main__":
+    render_review_section()
