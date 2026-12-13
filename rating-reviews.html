@@ -13,10 +13,9 @@
     .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 100%);padding:40px 20px;color:white;text-align:center;border-radius:0 0 20px 20px;}
     .header h1{font-size:32px;font-weight:800;margin-bottom:10px;color:#ffffff;}
     
-    /* White text, one line, green border */
     .header p{
         color: #ffffff; 
-        font-size: 12px; /* Text chhota kar diya */
+        font-size: 12px; 
         display: inline-block; 
         border-bottom: 3px solid #10B981; 
         padding-bottom: 5px; 
@@ -25,11 +24,10 @@
         margin-bottom: 15px;
     }
 
-    /* Naya Subtitle (Share your experience) */
     .header .subtitle {
-        color: #ffffff; /* Pure White */
-        font-size: 13px; /* Chhota size */
-        display: block; /* Apni line mein aayega */
+        color: #ffffff; 
+        font-size: 13px; 
+        display: block; 
         font-weight: 400;
     }
 
@@ -38,7 +36,7 @@
     }
     
     /* Container */
-    .container{max-width:1000px;margin:20px auto 40px;padding:0 20px;} /* Margin adjusted */
+    .container{max-width:1000px;margin:20px auto 40px;padding:0 20px;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
     @media(max-width:768px){.grid-2{grid-template-columns:1fr;}}
 
@@ -192,39 +190,109 @@
     </div>
 
     <script>
-        // Global state for ratings
-        let ratingsData = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-        let totalReviews = 0;
+        // --- DATA MANAGEMENT (LocalStorage) ---
+        // Yeh check karega ki pehle se koi review saved hai ya nahi
+        let allReviews = JSON.parse(localStorage.getItem('clyxess_reviews')) || [];
+        
+        // Current logged-in user track karne ke liye (Is example mein hum ID generate karke localStorage mein rakh rahe hain)
+        // Asli app mein aap ise user ke login ID se replace karenge.
+        let currentUserId = localStorage.getItem('clyxess_user_id');
+        if (!currentUserId) {
+            currentUserId = 'user_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('clyxess_user_id', currentUserId);
+        }
+
         const colors = ['#6D28D9', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#EC4899'];
 
-        // Function to update rating summary UI
+        // --- RENDER FUNCTIONS ---
+        
+        // 1. Rating Summary Update Karna
         function updateRatingUI() {
-            let sum = 0;
+            let counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
             let total = 0;
+            let sum = 0;
+
+            allReviews.forEach(r => {
+                counts[r.stars]++;
+                total++;
+                sum += r.stars;
+            });
 
             for (let i = 1; i <= 5; i++) {
-                let count = ratingsData[i];
-                let percent = totalReviews > 0 ? (count / totalReviews) * 100 : 0;
-                
+                let percent = total > 0 ? (counts[i] / total) * 100 : 0;
                 document.getElementById(`bar${i}`).style.width = `${percent}%`;
-                document.getElementById(`count${i}`).innerText = `${count} (${percent.toFixed(1)}%)`;
-                
-                sum += (count * i);
-                total += count;
+                document.getElementById(`count${i}`).innerText = `${counts[i]} (${percent.toFixed(1)}%)`;
             }
 
             let avg = total > 0 ? (sum / total).toFixed(1) : "0.0";
             document.getElementById('avgRating').innerText = avg;
             document.getElementById('totalReviews').innerText = total;
             
-            // Display stars based on average
             let fullStars = Math.floor(avg);
             let halfStar = (avg - fullStars) >= 0.5 ? 1 : 0;
             let emptyStars = 5 - fullStars - halfStar;
             document.getElementById('avgStars').innerText = "★".repeat(fullStars) + (halfStar ? "⯨" : "") + "☆".repeat(emptyStars);
         }
 
-        // Form Submit
+        // 2. Reviews List Render Karna
+        function renderReviews() {
+            const list = document.getElementById('feedbackList');
+            list.innerHTML = ''; // Pehle clear karo
+
+            // Latest review sabse upar dikhane ke liye reverse loop
+            for (let i = allReviews.length - 1; i >= 0; i--) {
+                let r = allReviews[i];
+                let stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+                let initials = r.name.substring(0, 2).toUpperCase();
+                
+                // Check karo ki review current user ka hai ya nahi
+                let isOwner = (r.userId === currentUserId);
+                
+                // Menu options decide karo (Owner ko delete dikhega, baakiyon ko flag)
+                let menuHTML = `
+                    <div class="menu-container">
+                        <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
+                        <div class="dropdown-menu">
+                            <button class="dropdown-item" onclick="flagReview(this, 'inappropriate')">🚩 Flag as inappropriate</button>
+                            <button class="dropdown-item" onclick="flagReview(this, 'spam')">🚫 Flag as spam</button>
+                            ${isOwner ? `<button class="dropdown-item delete" onclick="deleteReview('${r.id}')">🗑️ Delete Review</button>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                let reviewHTML = `
+                    <div class="review-item" id="review-${r.id}">
+                        <div class="review-header">
+                            <div class="user-info">
+                                <div class="avatar" style="background: ${r.color};">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <div class="user-name">${r.name} ${isOwner ? '<span style="font-size:10px; color:#10B981; background:#D1FAE5; padding:2px 6px; border-radius:4px; margin-left:5px;">You</span>' : ''}</div>
+                                    <div class="review-time">${r.time}</div>
+                                </div>
+                            </div>
+                            <div class="stars">${stars}</div>
+                            ${menuHTML}
+                        </div>
+                        <p class="review-text">${r.text}</p>
+                        <div class="actions">
+                            <button class="action-btn like-btn ${r.userVote === 'like' ? 'active-like' : ''}" onclick="toggleVote('${r.id}', 'like', this)">
+                                👍 <span>${r.likes}</span>
+                            </button>
+                            <button class="action-btn dislike-btn ${r.userVote === 'dislike' ? 'active-dislike' : ''}" onclick="toggleVote('${r.id}', 'dislike', this)">
+                                👎 <span>${r.dislikes}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                list.insertAdjacentHTML('beforeend', reviewHTML);
+            }
+        }
+
+        // --- ACTIONS ---
+
+        // 1. Naya Review Submit Karna
         document.getElementById('reviewForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const name = document.getElementById('userName').value;
@@ -236,61 +304,91 @@
                 return;
             }
 
-            const starValue = parseInt(rating.value);
-            const stars = "★".repeat(starValue) + "☆".repeat(5 - starValue);
-            
-            // Update Data
-            ratingsData[starValue]++;
-            totalReviews++;
-            updateRatingUI();
+            const newReview = {
+                id: 'rev_' + Date.now(),
+                userId: currentUserId, // User ki pehchan
+                name: name,
+                text: text,
+                stars: parseInt(rating.value),
+                time: 'Just now',
+                likes: 0,
+                dislikes: 0,
+                userVote: null,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            };
 
-            // Generate Avatar
-            const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            // Array mein add karo aur localStorage mein save karo
+            allReviews.push(newReview);
+            localStorage.setItem('clyxess_reviews', JSON.stringify(allReviews));
 
-            // New Review HTML
-            const newReviewHTML = `
-                <div class="review-item">
-                    <div class="review-header">
-                        <div class="user-info">
-                            <div class="avatar" style="background: ${randomColor};">
-                                ${initials}
-                            </div>
-                            <div>
-                                <div class="user-name">${name}</div>
-                                <div class="review-time">Just now</div>
-                            </div>
-                        </div>
-                        <div class="stars">${stars}</div>
-                        <div class="menu-container">
-                            <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
-                            <div class="dropdown-menu">
-                                <button class="dropdown-item" onclick="alert('Flagged as inappropriate!')">🚩 Flag as inappropriate</button>
-                                <button class="dropdown-item" onclick="alert('Flagged as spam!')">🚫 Flag as spam</button>
-                                <button class="dropdown-item delete" onclick="deleteReview(this)">🗑️ Delete Review</button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="review-text">${text}</p>
-                    <div class="actions">
-                        <button class="action-btn like-btn" onclick="toggleVote(this, 'like')">👍 <span>0</span></button>
-                        <button class="action-btn dislike-btn" onclick="toggleVote(this, 'dislike')">👎 <span>0</span></button>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('feedbackList').insertAdjacentHTML('afterbegin', newReviewHTML);
-
-            // Reset Form
+            // UI Update karo
             this.reset();
+            updateRatingUI();
+            renderReviews();
 
-            // Show Animation
+            // Animation dikhao
             const popup = document.getElementById('successPopup');
             popup.classList.add('show');
             setTimeout(() => popup.classList.remove('show'), 2500);
         });
 
-        // Menu Logic
+        // 2. Delete Review (Sirf Owner Kar Sakta Hai)
+        function deleteReview(id) {
+            if(confirm("Are you sure you want to delete your review?")) {
+                // Array se hatao
+                allReviews = allReviews.filter(r => r.id !== id);
+                // LocalStorage update karo
+                localStorage.setItem('clyxess_reviews', JSON.stringify(allReviews));
+                // UI Update karo
+                updateRatingUI();
+                renderReviews();
+            }
+        }
+
+        // 3. Flag Review (Sab Kar Sakte Hain)
+        function flagReview(btn, type) {
+            let msg = type === 'spam' ? 'Reported as spam!' : 'Reported as inappropriate!';
+            alert(msg);
+            // Yahan aap future mein backend API call laga sakte hain report save karne ke liye
+        }
+
+        // 4. Like/Dislike Logic
+        function toggleVote(id, type, btn) {
+            let review = allReviews.find(r => r.id === id);
+            if(!review) return;
+
+            let countSpan = btn.querySelector('span');
+            
+            if (type === 'like') {
+                if (review.userVote === 'like') {
+                    review.likes--;
+                    review.userVote = null;
+                    btn.classList.remove('active-like');
+                } else {
+                    if (review.userVote === 'dislike') review.dislikes--;
+                    review.likes++;
+                    review.userVote = 'like';
+                }
+            } else {
+                if (review.userVote === 'dislike') {
+                    review.dislikes--;
+                    review.userVote = null;
+                    btn.classList.remove('active-dislike');
+                } else {
+                    if (review.userVote === 'like') review.likes--;
+                    review.dislikes++;
+                    review.userVote = 'dislike';
+                }
+            }
+
+            // Save to LocalStorage
+            localStorage.setItem('clyxess_reviews', JSON.stringify(allReviews));
+            
+            // Re-render just to be safe and update colors/counts
+            renderReviews();
+        }
+
+        // Menu Toggle
         function toggleMenu(btn) {
             document.querySelectorAll('.dropdown-menu').forEach(menu => {
                 if(menu !== btn.nextElementSibling) menu.classList.remove('show');
@@ -306,53 +404,9 @@
             }
         }
 
-        // Delete Review
-        function deleteReview(btn) {
-            if(confirm("Are you sure you want to delete this review?")) {
-                const reviewItem = btn.closest('.review-item');
-                reviewItem.remove();
-            }
-        }
-
-        // Vote Logic
-        function toggleVote(btn, type) {
-            const likeBtn = btn.parentElement.querySelector('.like-btn');
-            const dislikeBtn = btn.parentElement.querySelector('.dislike-btn');
-            const countSpan = btn.querySelector('span');
-            let count = parseInt(countSpan.innerText);
-
-            if (type === 'like') {
-                if (btn.classList.contains('active-like')) {
-                    btn.classList.remove('active-like');
-                    count--;
-                } else {
-                    btn.classList.add('active-like');
-                    count++;
-                    if (dislikeBtn.classList.contains('active-dislike')) {
-                        dislikeBtn.classList.remove('active-dislike');
-                        let dc = parseInt(dislikeBtn.querySelector('span').innerText);
-                        dislikeBtn.querySelector('span').innerText = dc - 1;
-                    }
-                }
-            } else {
-                if (btn.classList.contains('active-dislike')) {
-                    btn.classList.remove('active-dislike');
-                    count--;
-                } else {
-                    btn.classList.add('active-dislike');
-                    count++;
-                    if (likeBtn.classList.contains('active-like')) {
-                        likeBtn.classList.remove('active-like');
-                        let lc = parseInt(likeBtn.querySelector('span').innerText);
-                        likeBtn.querySelector('span').innerText = lc - 1;
-                    }
-                }
-            }
-            countSpan.innerText = count;
-        }
-
-        // Initialize UI
+        // Initialize
         updateRatingUI();
+        renderReviews();
     </script>
 </body>
 </html>
