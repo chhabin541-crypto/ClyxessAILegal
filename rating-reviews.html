@@ -107,7 +107,6 @@
                         <label>Name</label>
                         <input type="text" id="userName" class="form-control" placeholder="Enter your name" required>
                     </div>
-                    <!-- NAYA EMAIL BOX -->
                     <div class="form-group">
                         <label>Email</label>
                         <input type="email" id="userEmail" class="form-control" placeholder="Enter your email" required>
@@ -145,16 +144,21 @@
         }
 
         let allReviews = []; 
+        let allVotes = []; // Nayi array votes ke liye
         const colors = ['#6D28D9', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#EC4899'];
 
         async function fetchReviews() {
-            const { data, error } = await supabaseClient.from('reviews').select('*').order('created_at', { ascending: false });
-            if (error) {
-                console.error('Error fetching:', error);
+            // Dono tables se data fetch karein
+            const { data: reviewsData, error: reviewsError } = await supabaseClient.from('reviews').select('*').order('created_at', { ascending: false });
+            const { data: votesData, error: votesError } = await supabaseClient.from('votes').select('*');
+
+            if (reviewsError || votesError) {
                 document.getElementById('feedbackList').innerHTML = '<p style="text-align:center; color:red;">Database connect nahi hua. Check Supabase Keys.</p>';
                 return;
             }
-            allReviews = data;
+            
+            allReviews = reviewsData;
+            allVotes = votesData;
             updateRatingUI();
             renderReviews();
         }
@@ -200,6 +204,15 @@
                 let initials = r.name.substring(0, 2).toUpperCase();
                 let isOwner = (r.user_id === currentUserId); 
                 
+                // Like/Dislike ka count nikalna
+                let reviewVotes = allVotes.filter(v => v.review_id === r.id);
+                let likes = reviewVotes.filter(v => v.vote_type === 'like').length;
+                let dislikes = reviewVotes.filter(v => v.vote_type === 'dislike').length;
+                
+                // Kya is user ne vote kiya hai?
+                let userVote = reviewVotes.find(v => v.email === localStorage.getItem('clyxess_user_email') || v.email === currentUserId);
+                // Note: Hum email ko localStorage mein save karenge vote check ke liye
+
                 let menuHTML = `
                     <div class="menu-container">
                         <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
@@ -228,11 +241,11 @@
                         </div>
                         <p class="review-text">${r.text}</p>
                         <div class="actions">
-                            <button class="action-btn like-btn ${r.user_vote === 'like' ? 'active-like' : ''}" onclick="toggleVote('${r.id}', 'like')">
-                                👍 <span>${r.likes || 0}</span>
+                            <button class="action-btn like-btn ${userVote && userVote.vote_type === 'like' ? 'active-like' : ''}" onclick="toggleVote('${r.id}', 'like')">
+                                👍 <span>${likes}</span>
                             </button>
-                            <button class="action-btn dislike-btn ${r.user_vote === 'dislike' ? 'active-dislike' : ''}" onclick="toggleVote('${r.id}', 'dislike')">
-                                👎 <span>${r.dislikes || 0}</span>
+                            <button class="action-btn dislike-btn ${userVote && userVote.vote_type === 'dislike' ? 'active-dislike' : ''}" onclick="toggleVote('${r.id}', 'dislike')">
+                                👎 <span>${dislikes}</span>
                             </button>
                         </div>
                     </div>
@@ -253,22 +266,21 @@
                 return;
             }
 
+            // Email ko localStorage mein save karein taaki vote check kar sakein
+            localStorage.setItem('clyxess_user_email', email);
+
             const newReview = {
                 user_id: currentUserId,
                 name: name,
-                email: email, // Email save ho raha hai
+                email: email,
                 text: text,
                 stars: parseInt(rating.value),
-                color: colors[Math.floor(Math.random() * colors.length)],
-                likes: 0,
-                dislikes: 0,
-                user_vote: null
+                color: colors[Math.floor(Math.random() * colors.length)]
             };
 
             const { error } = await supabaseClient.from('reviews').insert([newReview]);
 
             if (error) {
-                // Agar same email se dusri baar review daalne ki koshish ki
                 if (error.message.includes("unique_email_review") || error.code === "23505") {
                     alert("Is email ID se pehle hi review diya ja chuka hai!");
                 } else {
@@ -297,24 +309,32 @@
         }
 
         async function toggleVote(id, type) {
-            let review = allReviews.find(r => r.id == id);
-            if(!review) return;
-
-            let likes = review.likes || 0;
-            let dislikes = review.dislikes || 0;
-            let currentVote = review.user_vote;
-
-            if (type === 'like') {
-                if (currentVote === 'like') { likes--; currentVote = null; } 
-                else { if (currentVote === 'dislike') dislikes--; likes++; currentVote = 'like'; }
-            } else {
-                if (currentVote === 'dislike') { dislikes--; currentVote = null; } 
-                else { if (currentVote === 'like') likes--; dislikes++; currentVote = 'dislike'; }
+            // Email nikalna (localStorage se)
+            let email = localStorage.getItem('clyxess_user_email');
+            if(!email) {
+                // Agar user ne review nahi diya hai, toh email puchho
+                email = prompt("Please enter your email to like/dislike:");
+                if(!email) return; 
+                localStorage.setItem('clyxess_user_email', email);
             }
 
-            const { error } = await supabaseClient.from('reviews').update({ likes: likes, dislikes: dislikes, user_vote: currentVote }).eq('id', id);
+            // Check karein ki pehle se vote hai ya nahi
+            let existingVote = allVotes.find(v => v.review_id === id && v.email === email);
 
-            if (!error) fetchReviews();
+            if (existingVote) {
+                if (existingVote.vote_type === type) {
+                    // Agar same button dobara dabaya, toh vote hata dein
+                    await supabaseClient.from('votes').delete().eq('id', existingVote.id);
+                } else {
+                    // Agar doosra button dabaya, toh vote update karein
+                    await supabaseClient.from('votes').update({ vote_type: type }).eq('id', existingVote.id);
+                }
+            } else {
+                // Naya vote insert karein
+                await supabaseClient.from('votes').insert([{ review_id: id, email: email, vote_type: type }]);
+            }
+
+            fetchReviews();
         }
 
         function flagReview(type) {
