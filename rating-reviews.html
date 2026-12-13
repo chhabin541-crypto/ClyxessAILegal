@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ratings & Reviews | Clyxess AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Supabase Library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
     *{margin:0;padding:0;box-sizing:border-box;}
@@ -108,6 +107,11 @@
                         <label>Name</label>
                         <input type="text" id="userName" class="form-control" placeholder="Enter your name" required>
                     </div>
+                    <!-- NAYA EMAIL BOX -->
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="userEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
                     <div class="form-group">
                         <label>Your Review</label>
                         <textarea id="userReview" class="form-control" placeholder="Write your review..." required></textarea>
@@ -129,11 +133,8 @@
     <div class="popup-animation" id="successPopup">🎉 Thanks for Review! 🎉</div>
 
     <script>
-        // ==========================================
-        // YAHAN APNI SUPABASE URL AUR KEY DAALEIN
-        // ==========================================
-        const SUPABASE_URL = "https://uiajjmrsbyqcjjpzhsqx.supabase.co";  // <-- Yahan URL daalein
-        const SUPABASE_ANON_KEY = "sb_publishable_oSq6rgdPQHhsKrvJe2NbNQ_vqnt5U9S";            // <-- Yahan Anon Key daalein
+        const SUPABASE_URL = "https://uiajjmrsbyqcjjpzhsqx.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_oSq6rgdPQHhsKrvJe2NbNQ_vqnt5U9S";
         
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -243,6 +244,7 @@
         document.getElementById('reviewForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
             const text = document.getElementById('userReview').value;
             const rating = document.querySelector('input[name="rating"]:checked');
 
@@ -254,6 +256,7 @@
             const newReview = {
                 user_id: currentUserId,
                 name: name,
+                email: email, // Email save ho raha hai
                 text: text,
                 stars: parseInt(rating.value),
                 color: colors[Math.floor(Math.random() * colors.length)],
@@ -265,7 +268,12 @@
             const { error } = await supabaseClient.from('reviews').insert([newReview]);
 
             if (error) {
-                alert("Error submitting review: " + error.message);
+                // Agar same email se dusri baar review daalne ki koshish ki
+                if (error.message.includes("unique_email_review") || error.code === "23505") {
+                    alert("Is email ID se pehle hi review diya ja chuka hai!");
+                } else {
+                    alert("Error submitting review: " + error.message);
+                }
                 return;
             }
 
@@ -281,7 +289,7 @@
             if(confirm("Are you sure you want to delete your review?")) {
                 const { error } = await supabaseClient.from('reviews').delete().eq('id', id);
                 if (error) {
-                    alert("Could not delete review.");
+                    alert("Could not delete review: " + error.message);
                     return;
                 }
                 fetchReviews(); 
