@@ -7,46 +7,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
     *{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:'Inter',sans-serif;background:#F6F7FB;color:#111827;line-height:1.5;}
+    body{font-family:'Inter',sans-serif;background:#F6F7FB;color:#111827;line-height:1.5; overflow-x: hidden;}
     
-    /* Header Style (Same as your screenshot) */
+    /* Header */
     .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 100%);padding:40px 20px;color:white;text-align:center;border-radius:0 0 20px 20px;}
     .header h1{font-size:32px;font-weight:800;margin-bottom:10px;}
     .header p{opacity:0.9;font-size:15px;}
     
-    /* Main Container */
+    /* Container */
     .container{max-width:1000px;margin:-30px auto 40px;padding:0 20px;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
     @media(max-width:768px){.grid-2{grid-template-columns:1fr;}}
 
-    /* Card Style */
+    /* Cards */
     .card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 6px rgba(0,0,0,0.05);margin-bottom:20px;}
     .card-title{font-size:18px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+    .brand-name { color: #6D28D9; font-weight: 800; font-size: 22px; margin-bottom: 15px; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
 
     /* Rating Summary Bars */
     .rating-row{display:flex;align-items:center;gap:15px;margin-bottom:12px;font-size:14px;font-weight:600;}
     .bar-bg{flex:1;background:#E5E7EB;height:8px;border-radius:4px;overflow:hidden;}
-    .bar-fill{height:100%;border-radius:4px;}
-    .bar-fill.c5{background:#F59E0B;width:48.7%;}
-    .bar-fill.c4{background:#10B981;width:41.2%;}
-    .bar-fill.c3{background:#3B82F6;width:4.4%;}
-    .bar-fill.c2{background:#8B5CF6;width:1.2%;}
-    .bar-fill.c1{background:#EF4444;width:0.5%;}
+    .bar-fill{height:100%;border-radius:4px;width: 0%; transition: width 0.5s ease-in-out;}
+    .bar-fill.c5{background:#F59E0B;}
+    .bar-fill.c4{background:#10B981;}
+    .bar-fill.c3{background:#3B82F6;}
+    .bar-fill.c2{background:#8B5CF6;}
+    .bar-fill.c1{background:#EF4444;}
     .rating-count{width:80px;text-align:right;color:#6B7280;font-size:13px;}
 
     /* Average Card */
-    .avg-card{background:#FFFBEB;padding:30px;border-radius:16px;text-align:center;}
+    .avg-card{background:#FFFBEB;padding:30px;border-radius:16px;text-align:center;border: 2px dashed #F59E0B;}
     .avg-card h2{font-size:56px;color:#F59E0B;margin:10px 0;}
     .stars{color:#F59E0B;font-size:20px;letter-spacing:2px;}
 
-    /* Form Inputs */
+    /* Form */
     .form-group{margin-bottom:15px;}
     .form-group label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;}
     .form-control{width:100%;padding:10px 15px;border:1px solid #D1D5DB;border-radius:8px;font-family:'Inter';font-size:14px;outline:none;transition:0.2s;}
     .form-control:focus{border-color:#6D28D9;box-shadow:0 0 0 3px rgba(109,40,217,0.1);}
     textarea.form-control{resize:vertical;min-height:100px;}
 
-    /* Star Rating Radio Buttons */
+    /* Star Rating */
     .star-rating{display:flex;gap:10px;flex-direction:row-reverse;justify-content:flex-end;}
     .star-rating input{display:none;}
     .star-rating label{font-size:30px;color:#D1D5DB;cursor:pointer;transition:0.2s;}
@@ -54,29 +55,29 @@
 
     /* Submit Button */
     .btn-submit{background:linear-gradient(90deg,#F59E0B,#EC4899);color:white;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;width:100%;transition:0.2s;margin-top:10px;}
-    .btn-submit:hover{opacity:0.9;}
+    .btn-submit:hover{opacity:0.9; transform: scale(1.02);}
 
     /* Feedback Cards */
     .review-item{border-bottom:1px solid #E5E7EB;padding-bottom:15px;margin-bottom:15px;}
     .review-item:last-child{border-bottom:none;}
     .review-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
     .user-info{display:flex;align-items:center;gap:12px;}
-    .avatar{width:45px;height:45px;border-radius:50%;background:#E5E7EB;object-fit:cover;}
+    .avatar{width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;color:white;}
     .user-name{font-weight:700;font-size:15px;}
     .review-time{font-size:12px;color:#6B7280;}
     .review-text{font-size:14px;color:#4B5563;margin-bottom:10px;}
     
-    /* Action Buttons (Like/Dislike/Dots) */
+    /* Action Buttons */
     .actions{display:flex;gap:15px;align-items:center;font-size:14px;color:#6B7280;}
-    .action-btn{cursor:pointer;display:flex;align-items:center;gap:5px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;}
+    .action-btn{cursor:pointer;display:flex;align-items:center;gap:5px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280; transition: 0.2s;}
     .action-btn:hover{color:#111827;}
     .action-btn.active-like{color:#10B981;}
     .action-btn.active-dislike{color:#EF4444;}
     
-    /* 3 Dots Menu */
+    /* Menu */
     .menu-container{position:relative;margin-left:auto;}
     .menu-btn{background:none;border:none;font-size:20px;cursor:pointer;color:#6B7280;font-weight:bold;}
-    .dropdown-menu{display:none;position:absolute;right:0;top:100%;background:white;box-shadow:0 4px 12px rgba(0,0,0,0.15);border-radius:8px;overflow:hidden;z-index:10;min-width:180px;}
+    .dropdown-menu{display:none;position:absolute;right:0;top:100%;background:white;box-shadow:0 4px 12px rgba(0,0,0,0.15);border-radius:8px;overflow:hidden;z-index:10;min-width:180px; border: 1px solid #eee;}
     .dropdown-menu.show{display:block;}
     .dropdown-item{display:block;width:100%;padding:10px 15px;text-align:left;background:none;border:none;font-size:13px;cursor:pointer;color:#374151;}
     .dropdown-item:hover{background:#F3F4F6;}
@@ -84,37 +85,51 @@
 
     /* Footer */
     .footer{text-align:center;padding:30px 20px;color:#6B7280;font-size:14px;margin-top:40px;border-top:1px solid #E5E7EB;}
+    
+    /* Animation */
+    .popup-animation {
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+        background: linear-gradient(135deg, #10B981, #059669); color: white;
+        padding: 30px 50px; border-radius: 20px; font-size: 24px; font-weight: bold;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2); opacity: 0; pointer-events: none;
+        z-index: 9999; text-align: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .popup-animation.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
 </style>
 </head>
 <body>
 
+    <!-- Clyxess AI Branding -->
     <div class="header">
-        <h1>Ratings & Reviews</h1>
-        <p>Share your experience and see what others are saying about Clyxess AI.</p>
+        <h1>Clyxess AI</h1>
+        <p>Share your experience and see what others are saying.</p>
     </div>
 
     <div class="container">
+        <!-- Rating Section -->
+        <div class="brand-name">Clyxess AI Ratings</div>
+        
         <div class="grid-2">
             <!-- Rating Summary -->
             <div>
                 <div class="card">
                     <div class="card-title">⭐ Rating Summary</div>
-                    <div class="rating-row"><span>5 Stars</span><div class="bar-bg"><div class="bar-fill c5"></div></div><span class="rating-count">989 (48.7%)</span></div>
-                    <div class="rating-row"><span>4 Stars</span><div class="bar-bg"><div class="bar-fill c4"></div></div><span class="rating-count">4.5K (41.2%)</span></div>
-                    <div class="rating-row"><span>3 Stars</span><div class="bar-bg"><div class="bar-fill c3"></div></div><span class="rating-count">50 (4.4%)</span></div>
-                    <div class="rating-row"><span>2 Stars</span><div class="bar-bg"><div class="bar-fill c2"></div></div><span class="rating-count">16 (1.2%)</span></div>
-                    <div class="rating-row"><span>1 Star</span><div class="bar-bg"><div class="bar-fill c1"></div></div><span class="rating-count">8 (0.5%)</span></div>
+                    <div class="rating-row"><span>5 Stars</span><div class="bar-bg"><div class="bar-fill c5" id="bar5"></div></div><span class="rating-count" id="count5">0 (0%)</span></div>
+                    <div class="rating-row"><span>4 Stars</span><div class="bar-bg"><div class="bar-fill c4" id="bar4"></div></div><span class="rating-count" id="count4">0 (0%)</span></div>
+                    <div class="rating-row"><span>3 Stars</span><div class="bar-bg"><div class="bar-fill c3" id="bar3"></div></div><span class="rating-count" id="count3">0 (0%)</span></div>
+                    <div class="rating-row"><span>2 Stars</span><div class="bar-bg"><div class="bar-fill c2" id="bar2"></div></div><span class="rating-count" id="count2">0 (0%)</span></div>
+                    <div class="rating-row"><span>1 Star</span><div class="bar-bg"><div class="bar-fill c1" id="bar1"></div></div><span class="rating-count" id="count1">0 (0%)</span></div>
                 </div>
 
                 <div class="card avg-card">
                     <h3 style="color:#6B7280;font-size:16px;">Average Rating</h3>
-                    <h2>4.3</h2>
-                    <div class="stars">★★★★☆</div>
-                    <p style="color:#6B7280;margin-top:10px;font-size:14px;">50 Total Ratings</p>
+                    <h2 id="avgRating">0.0</h2>
+                    <div class="stars" id="avgStars">☆☆☆☆☆</div>
+                    <p style="color:#6B7280;margin-top:10px;font-size:14px;"><span id="totalReviews">0</span> Total Ratings</p>
                 </div>
             </div>
 
-            <!-- Add Review Form -->
+            <!-- Form -->
             <div class="card">
                 <div class="card-title">📝 Add a Review</div>
                 <form id="reviewForm">
@@ -141,76 +156,54 @@
             </div>
         </div>
 
-        <!-- Recent Feedbacks -->
+        <!-- Feedbacks -->
         <div class="card">
             <div class="card-title">💬 Recent Feedbacks</div>
-            <div id="feedbackList">
-                
-                <!-- Sample Review 1 -->
-                <div class="review-item">
-                    <div class="review-header">
-                        <div class="user-info">
-                            <img src="https://i.pravatar.cc/150?img=11" class="avatar" alt="User">
-                            <div>
-                                <div class="user-name">Robert Karmazov</div>
-                                <div class="review-time">2 days ago</div>
-                            </div>
-                        </div>
-                        <div class="stars">★★★★☆</div>
-                        <div class="menu-container">
-                            <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
-                            <div class="dropdown-menu">
-                                <button class="dropdown-item" onclick="alert('Flagged as inappropriate!')">🚩 Flag as inappropriate</button>
-                                <button class="dropdown-item" onclick="alert('Flagged as spam!')">🚫 Flag as spam</button>
-                                <button class="dropdown-item delete" onclick="deleteReview(this)">🗑️ Delete Review</button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="review-text">Auctor magnis proin vitae laoreet ultricies ultricies diam. Sed duis mattis cras lacus donec. Aliquam.</p>
-                    <div class="actions">
-                        <button class="action-btn like-btn" onclick="toggleVote(this, 'like')">👍 <span>12</span></button>
-                        <button class="action-btn dislike-btn" onclick="toggleVote(this, 'dislike')">👎 <span>2</span></button>
-                    </div>
-                </div>
-
-                <!-- Sample Review 2 -->
-                <div class="review-item">
-                    <div class="review-header">
-                        <div class="user-info">
-                            <img src="https://i.pravatar.cc/150?img=12" class="avatar" alt="User">
-                            <div>
-                                <div class="user-name">Robert Karmazov</div>
-                                <div class="review-time">3 days ago</div>
-                            </div>
-                        </div>
-                        <div class="stars">★★★★★</div>
-                        <div class="menu-container">
-                            <button class="menu-btn" onclick="toggleMenu(this)">⋮</button>
-                            <div class="dropdown-menu">
-                                <button class="dropdown-item" onclick="alert('Flagged as inappropriate!')">🚩 Flag as inappropriate</button>
-                                <button class="dropdown-item" onclick="alert('Flagged as spam!')">🚫 Flag as spam</button>
-                                <button class="dropdown-item delete" onclick="deleteReview(this)">🗑️ Delete Review</button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="review-text">Very helpful platform for kids to learn coding. My child loves it!</p>
-                    <div class="actions">
-                        <button class="action-btn like-btn" onclick="toggleVote(this, 'like')">👍 <span>5</span></button>
-                        <button class="action-btn dislike-btn" onclick="toggleVote(this, 'dislike')">👎 <span>0</span></button>
-                    </div>
-                </div>
-
-            </div>
+            <div id="feedbackList"></div>
         </div>
     </div>
 
-    <!-- Footer as requested -->
-    <div class="footer">
-        © 2026 Clyxess AI. All rights reserved.
+    <div class="footer">© 2026 Clyxess AI. All rights reserved.</div>
+
+    <!-- Success Animation Popup -->
+    <div class="popup-animation" id="successPopup">
+        🎉 Thanks for Review! 🎉
     </div>
 
     <script>
-        // 1. Submit Form
+        // Global state for ratings
+        let ratingsData = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        let totalReviews = 0;
+        const colors = ['#6D28D9', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#EC4899'];
+
+        // Function to update rating summary UI
+        function updateRatingUI() {
+            let sum = 0;
+            let total = 0;
+
+            for (let i = 1; i <= 5; i++) {
+                let count = ratingsData[i];
+                let percent = totalReviews > 0 ? (count / totalReviews) * 100 : 0;
+                
+                document.getElementById(`bar${i}`).style.width = `${percent}%`;
+                document.getElementById(`count${i}`).innerText = `${count} (${percent.toFixed(1)}%)`;
+                
+                sum += (count * i);
+                total += count;
+            }
+
+            let avg = total > 0 ? (sum / total).toFixed(1) : "0.0";
+            document.getElementById('avgRating').innerText = avg;
+            document.getElementById('totalReviews').innerText = total;
+            
+            // Display stars based on average
+            let fullStars = Math.floor(avg);
+            let halfStar = (avg - fullStars) >= 0.5 ? 1 : 0;
+            let emptyStars = 5 - fullStars - halfStar;
+            document.getElementById('avgStars').innerText = "★".repeat(fullStars) + (halfStar ? "⯨" : "") + "☆".repeat(emptyStars);
+        }
+
+        // Form Submit
         document.getElementById('reviewForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const name = document.getElementById('userName').value;
@@ -222,14 +215,26 @@
                 return;
             }
 
-            const stars = "★".repeat(rating.value) + "☆".repeat(5 - rating.value);
+            const starValue = parseInt(rating.value);
+            const stars = "★".repeat(starValue) + "☆".repeat(5 - starValue);
+            
+            // Update Data
+            ratingsData[starValue]++;
+            totalReviews++;
+            updateRatingUI();
 
-            // Create new HTML for review
+            // Generate Avatar
+            const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // New Review HTML
             const newReviewHTML = `
                 <div class="review-item">
                     <div class="review-header">
                         <div class="user-info">
-                            <img src="https://i.pravatar.cc/150?img=13" class="avatar" alt="User">
+                            <div class="avatar" style="background: ${randomColor};">
+                                ${initials}
+                            </div>
                             <div>
                                 <div class="user-name">${name}</div>
                                 <div class="review-time">Just now</div>
@@ -253,37 +258,34 @@
                 </div>
             `;
 
-            // Add to top of list
-            const list = document.getElementById('feedbackList');
-            list.insertAdjacentHTML('afterbegin', newReviewHTML);
+            document.getElementById('feedbackList').insertAdjacentHTML('afterbegin', newReviewHTML);
 
-            // Reset form
+            // Reset Form
             this.reset();
-            alert("Review submitted successfully!");
+
+            // Show Animation
+            const popup = document.getElementById('successPopup');
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 2500);
         });
 
-        // 2. Toggle 3-Dots Menu
+        // Menu Logic
         function toggleMenu(btn) {
-            // Close all other open menus
             document.querySelectorAll('.dropdown-menu').forEach(menu => {
                 if(menu !== btn.nextElementSibling) menu.classList.remove('show');
             });
-            // Toggle current
             btn.nextElementSibling.classList.toggle('show');
         }
 
-        // Close menu when clicking outside
         window.onclick = function(event) {
             if (!event.target.matches('.menu-btn')) {
                 document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                    if (menu.classList.contains('show')) {
-                        menu.classList.remove('show');
-                    }
+                    if (menu.classList.contains('show')) menu.classList.remove('show');
                 });
             }
         }
 
-        // 3. Delete Review
+        // Delete Review
         function deleteReview(btn) {
             if(confirm("Are you sure you want to delete this review?")) {
                 const reviewItem = btn.closest('.review-item');
@@ -291,7 +293,7 @@
             }
         }
 
-        // 4. Like/Dislike Logic
+        // Vote Logic
         function toggleVote(btn, type) {
             const likeBtn = btn.parentElement.querySelector('.like-btn');
             const dislikeBtn = btn.parentElement.querySelector('.dislike-btn');
@@ -327,6 +329,9 @@
             }
             countSpan.innerText = count;
         }
+
+        // Initialize UI
+        updateRatingUI();
     </script>
 </body>
 </html>
