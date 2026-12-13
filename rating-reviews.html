@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ratings & Reviews | Clyxess AI India S Best Learnig App</title>
+<title>Ratings & Reviews | Clyxess AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
     *{margin:0;padding:0;box-sizing:border-box;}
@@ -11,18 +11,40 @@
     
     /* Header */
     .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 100%);padding:40px 20px;color:white;text-align:center;border-radius:0 0 20px 20px;}
-    .header h1{font-size:32px;font-weight:800;margin-bottom:10px;}
-    .header p{opacity:0.9;font-size:15px;}
+    .header h1{font-size:32px;font-weight:800;margin-bottom:10px;color:#ffffff;}
+    
+    /* White text, one line, green border */
+    .header p{
+        color: #ffffff; 
+        font-size: 12px; /* Text chhota kar diya */
+        display: inline-block; 
+        border-bottom: 3px solid #10B981; 
+        padding-bottom: 5px; 
+        font-weight: 500;
+        white-space: nowrap;
+        margin-bottom: 15px;
+    }
+
+    /* Naya Subtitle (Share your experience) */
+    .header .subtitle {
+        color: #ffffff; /* Pure White */
+        font-size: 13px; /* Chhota size */
+        display: block; /* Apni line mein aayega */
+        font-weight: 400;
+    }
+
+    @media(max-width:600px){
+        .header p { white-space: normal; font-size: 11px; }
+    }
     
     /* Container */
-    .container{max-width:1000px;margin:-30px auto 40px;padding:0 20px;}
+    .container{max-width:1000px;margin:20px auto 40px;padding:0 20px;} /* Margin adjusted */
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
     @media(max-width:768px){.grid-2{grid-template-columns:1fr;}}
 
     /* Cards */
     .card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 6px rgba(0,0,0,0.05);margin-bottom:20px;}
     .card-title{font-size:18px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
-    .brand-name { color: #6D28D9; font-weight: 800; font-size: 22px; margin-bottom: 15px; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
 
     /* Rating Summary Bars */
     .rating-row{display:flex;align-items:center;gap:15px;margin-bottom:12px;font-size:14px;font-weight:600;}
@@ -99,15 +121,14 @@
 </head>
 <body>
 
-    <!-- Clyxess AI Branding -->
+    <!-- Header Section -->
     <div class="header">
         <h1>Clyxess AI</h1>
-        <p>Share your experience and see what others are saying.</p>
+        <p>Clyxess AI is an India-based artificial intelligence education and skill development platform</p>
+        <div class="subtitle">Share your experience and see what others are saying.</div>
     </div>
 
     <div class="container">
-        <!-- Rating Section -->
-        <div class="brand-name">Clyxess AI Ratings</div>
         
         <div class="grid-2">
             <!-- Rating Summary -->
