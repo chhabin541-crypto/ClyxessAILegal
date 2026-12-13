@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parent Safety & Trust Center | Clyxess AI</title>
+<title>Parent Safety & FAQ | Clyxess AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Inter',sans-serif;background:#F6F7FB;color:#1E293B;line-height:1.6}
   .container{max-width:900px;margin:0 auto;padding:0 16px 30px}
-  .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 45%,#2563EB 100%);color:white;padding:22px 18px 34px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+  
+  /* Header */
+  .header{background:linear-gradient(135deg,#6D28D9 0%,#4F46E5 45%,#2563EB 100%);color:white;padding:22px 18px 34px;border-radius:0 0 28px 28px;position:relative;overflow:hidden; margin-bottom: 20px;}
   .header:after{content:"";position:absolute;width:220px;height:220px;background:rgba(255,255,255,.12);border-radius:50%;right:-60px;top:-80px}
   .header:before{content:"";position:absolute;width:160px;height:160px;background:rgba(255,255,255,.08);border-radius:50%;left:-40px;bottom:-80px}
   .toprow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
@@ -19,13 +21,15 @@
   .hello h1{font-size:32px;line-height:1.2;font-weight:800}
   .hello h1 span{color:#FDE68A}
   .hello p{opacity:.9;font-size:15px;margin-top:6px}
-  .search{background:white;border-radius:14px;padding:13px 16px;display:flex;gap:10px;align-items:center;margin-top:18px;position:relative;z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.15);color:#94A3B8;font-size:14px}
-  .search b{color:#4F46E5}
+  
+  /* Section Title */
   .sec-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
   .sec-title h2{font-size:19px;font-weight:800}
-  .sec-title span{color:#4F46E5;font-size:13px;font-weight:700}
+  
+  /* Quick Access Cards */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{border-radius:20px;padding:18px;position:relative;min-height:130px}
+  .card{border-radius:20px;padding:18px;position:relative;min-height:130px;transition:all 0.3s ease; cursor:pointer;}
+  .card:hover{transform:translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1);}
   .card .icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;margin-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
   .card b{font-size:16px;display:block}
   .card p{font-size:13.5px;color:#475569;margin-top:3px}
@@ -36,38 +40,57 @@
   .c4{background:#DCFCE7}.c4 .icon{background:#16A34A}
   .c5{background:#FCE7F3}.c5 .icon{background:#DB2777}
   .c6{background:#FFEDD5}.c6 .icon{background:#EA580C}
-  .big{background:white;border-radius:20px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,.04);margin-top:14px}
-  .big h3{font-size:18px}
-  .big p{font-size:15px;color:#475569;margin-top:6px}
-  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .pill-row span{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:100px}
-  .g{background:#DCFCE7;color:#166534}.r{background:#FEE2E2;color:#991B1B}.y{background:#FEF3C7;color:#92400E}.b{background:#DBEAFE;color:#1E40AF}
+
+  /* FAQ Accordion Style (Screenshot Jaisa) */
+  .faq-section { margin-top: 20px; }
+  .faq-title { font-size: 26px; font-weight: 400; margin-bottom: 15px; color: #334155; }
+  .accordion { background: white; border-radius: 8px; margin-bottom: 10px; border: 1px solid #E2E8F0; overflow: hidden; }
+  .accordion-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: #334155; transition: background 0.2s; }
+  .accordion-header:hover { background: #F8FAFC; }
+  .accordion-header::before { content: "🌍"; font-size: 16px; }
+  .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #F8FAFC; }
+  .accordion-content-inner { padding: 0 20px 20px 20px; font-size: 14px; color: #475569; line-height: 1.7; }
+  .accordion.active .accordion-content { max-height: 500px; }
+  .accordion.active .accordion-header { background: #F1F5F9; border-bottom: 1px solid #E2E8F0; }
+
+  /* Fraud Box */
   .fraud{background:#FFF1F2;border:1.5px solid #FECACA;border-radius:20px;padding:20px;margin-top:14px}
-  .fraud h3{color:#BE123C}
+  .fraud h3{color:#BE123C; margin-bottom: 5px;}
   .fraud p{font-size:15px;color:#475569;margin-top:6px}
-  .cta{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:white;border-radius:22px;padding:24px;text-align:center;margin-top:16px}
+  
+  /* CTA */
+  .cta{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:white;border-radius:22px;padding:24px;text-align:center;margin-top:20px}
   .cta h3{font-size:21px}
   .cta p{opacity:.9;font-size:14px;margin:8px 0 16px}
-  .btn{background:#22C55E;color:white;padding:14px 22px;border-radius:12px;display:inline-block;text-decoration:none;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-  .footer{text-align:center;color:#94A3B8;font-size:12.5px;line-height:1.7;padding:18px 0 10px}
+  .btn{background:#22C55E;color:white;padding:14px 22px;border-radius:12px;display:inline-block;text-decoration:none;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.2); transition: all 0.3s;}
+  .btn:hover { transform: scale(1.05); background: #16A34A; }
+  
+  /* Footer */
+  .footer{text-align:center;color:#94A3B8;font-size:12.5px;line-height:1.7;padding:18px 0 10px; margin-top: 20px;}
   .footer b{color:#334155}
-  @media(max-width:600px){.hello h1{font-size:28px}}
+
+  /* Mobile Responsive */
+  @media(max-width:600px){
+    .hello h1{font-size:26px}
+    .grid{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="toprow"><div class="logo">Clyxess AI <span>PARENT</span></div><div style="font-size:22px">🔔 🛡️</div></div>
+  <div class="toprow">
+    <div class="logo">Clyxess AI <span>PARENT</span></div>
+  </div>
   <div class="hello">
     <h1>Hello, Parent 👋<br><span>Your Child Is Safe With Us.</span></h1>
     <p>Your child's safety is our highest responsibility. This page explains everything in a simple and transparent way.</p>
   </div>
-  <div class="search">🔍 <span>Search Parent Safety... <b>100% Safe & Transparent</b></span></div>
 </div>
 
 <div class="container">
 
-  <div class="sec-title"><h2>Quick Access</h2><span>View All ›</span></div>
+  <div class="sec-title"><h2>Quick Access</h2></div>
 
   <div class="grid">
     <div class="card c1"><div class="icon">👤</div><b>Use a Nickname</b><p>Use Chhotu, Golu, Hero etc.</p><span class="arrow">›</span></div>
@@ -78,31 +101,72 @@
     <div class="card c6"><div class="icon">⚠️</div><b>Avoid Fraud</b><p>Never pay on WhatsApp</p><span class="arrow">›</span></div>
   </div>
 
-  <div class="sec-title"><h2>Parent Safety Details</h2><span>Trust Center</span></div>
+  <!-- FAQ SECTION (Replaced Checklist) -->
+  <div class="faq-section">
+    <div class="faq-title">Our FAQ</div>
+    
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">What is Clyxess AI?</div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          Clyxess AI is a safe, artificial intelligence education platform designed for children. It helps kids learn coding, clear doubts, and develop skills in a secure environment controlled by parents.
+        </div>
+      </div>
+    </div>
 
-  <div class="big">
-    <h3>01. 🧒 Please Do Not Use Your Child's Real Name</h3>
-    <p>We respectfully request parents <b>not to enter the child's real name.</b> You can use any nickname you like — <b>Chhotu, Motu, Golu, Gudiya, Hero.</b></p>
-    <div class="pill-row"><span class="g">✅ Use Nickname</span><span class="r">❌ Do Not Use Real Name</span><span class="y">❌ Do Not Use School Name</span></div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Why should I not use my child's real name?</div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          To protect your child's privacy, we strongly advise against using their real name. You can use any nickname like Chhotu, Golu, or Hero. This ensures their identity remains safe online.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">What data do you collect?</div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          We collect <b>only your Email and Password</b> for login verification. We do NOT collect Aadhar, Documents, Photos, School Name, Location, or Phone Numbers.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Do you track my child?</div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          No. We have a strict "No Tracking" policy. We do not monitor your child's location or activities outside the app. Your data is never shared with third parties.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">How do I delete my child's account?</div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          You have complete control. You can delete the account from your dashboard at any time, or simply click the WhatsApp button below. All data will be permanently deleted within 7 days.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Do you ask for payments on WhatsApp?</div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <b>Never.</b> We never ask for money on WhatsApp. Our payments are accepted ONLY through our official Website Subscription Plans. If anyone asks for money on WhatsApp, it is a fraud. Please block them immediately.
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="big">
-    <h3>02. 📦 What Do We Collect? What Do We Not Collect?</h3>
-    <p>We collect <b>only Email + Password</b> — only for login verification. <b>We do not collect Aadhar, Documents, Photos, School Name, Location, or Phone Number.</b></p>
-    <div class="pill-row"><span class="b">Email Only</span><span class="g">No Aadhar</span><span class="g">No Photo</span><span class="g">No Location</span></div>
-    <p style="margin-top:10px;">We <b>do not track you. We do not share your data with anyone.</b> Our only purpose is — <b>Your child learns and grows.</b></p>
-  </div>
-
-  <div class="big">
-    <h3>03. 🔐 Complete Control Is With You</h3>
-    <p>Your child's dashboard is <b>your dashboard.</b> Only you can <b>Lock, Disable, or Permanently Delete</b> it at any time. We have no control over it.</p>
-  </div>
-
+  <!-- Fraud Warning Box -->
   <div class="fraud">
-    <h3>04. 🚨 Stay Safe From Fraud - Payment Warning</h3>
-    <p><b>If anyone asks you for payment on WhatsApp, please do not pay.</b> We <b>never ask for payment on WhatsApp.</b> We accept payments <b>only through our official Website Subscription Plans.</b> There is no payment outside of that. If someone says "Send money on WhatsApp", that is <b>Fraud</b> — please block them immediately.</p>
+    <h3>🚨 Stay Safe From Fraud</h3>
+    <p>If anyone asks you for payment on WhatsApp, please <b>do not pay</b>. We <b>never ask for payment on WhatsApp</b>. We accept payments <b>only through our official Website Subscription Plans.</b> If someone says "Send money on WhatsApp", that is <b>Fraud</b> — please block them immediately.</p>
   </div>
 
+  <!-- CTA -->
   <div class="cta">
     <h3>Want to Delete? Fully Deleted in 7 Days.</h3>
     <p>Tap the button below, WhatsApp will open. Just send the message. We will permanently delete all your data within 7 days.</p>
@@ -118,5 +182,18 @@
   </div>
 
 </div>
+
+<script>
+  // Accordion Toggle Function
+  function toggleAccordion(element) {
+    // Agar kisi doosre accordion ko band karna hai toh yeh logic use karein
+    // document.querySelectorAll('.accordion').forEach(acc => {
+    //   if (acc !== element.parentElement) acc.classList.remove('active');
+    // });
+    
+    // Current accordion ko open/close karein
+    element.parentElement.classList.toggle('active');
+  }
+</script>
 </body>
 </html>
