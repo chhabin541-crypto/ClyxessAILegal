@@ -23,56 +23,81 @@
   .hello p{opacity:.9;font-size:15px;margin-top:6px}
   
   /* Section Title */
-  .sec-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
-  .sec-title h2{font-size:19px;font-weight:800}
+  .sec-title{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 12px}
+  .sec-title h2{font-size:19px;font-weight:800;color:#0F172A}
+  .sec-sub{font-size:13.5px;color:#64748B;margin:-6px 2px 14px}
   
-  /* Quick Access Cards */
+  /* Quick Access 6 Cards */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{border-radius:20px;padding:18px;position:relative;min-height:130px;transition:all 0.3s ease; cursor:pointer;}
-  .card:hover{transform:translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1);}
+  .card{border-radius:20px;padding:18px;position:relative;min-height:130px;transition:all 0.25s ease;cursor:pointer;border:1.5px solid transparent}
+  .card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(15,23,42,0.1)}
   .card .icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;margin-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
   .card b{font-size:16px;display:block}
   .card p{font-size:13.5px;color:#475569;margin-top:3px}
-  .arrow{position:absolute;right:14px;bottom:14px;color:#94A3B8;font-weight:700}
-  .c1{background:#EDE9FE}.c1 .icon{background:#7C3AED}
-  .c2{background:#FEF3C7}.c2 .icon{background:#F59E0B}
-  .c3{background:#DBEAFE}.c3 .icon{background:#2563EB}
-  .c4{background:#DCFCE7}.c4 .icon{background:#16A34A}
-  .c5{background:#FCE7F3}.c5 .icon{background:#DB2777}
-  .c6{background:#FFEDD5}.c6 .icon{background:#EA580C}
+  .arrow{position:absolute;right:14px;bottom:14px;color:#64748B;font-weight:800;font-size:18px}
+  .c1{background:#EDE9FE;border-color:#DDD6FE}.c1 .icon{background:#7C3AED}
+  .c2{background:#FEF3C7;border-color:#FDE68A}.c2 .icon{background:#F59E0B}
+  .c3{background:#DBEAFE;border-color:#BFDBFE}.c3 .icon{background:#2563EB}
+  .c4{background:#DCFCE7;border-color:#BBF7D0}.c4 .icon{background:#16A34A}
+  .c5{background:#FCE7F3;border-color:#FBCFE8}.c5 .icon{background:#DB2777}
+  .c6{background:#FFEDD5;border-color:#FED7AA}.c6 .icon{background:#EA580C}
 
-  /* FAQ Accordion Style (Screenshot Jaisa) */
-  .faq-section { margin-top: 20px; }
-  .faq-title { font-size: 26px; font-weight: 400; margin-bottom: 15px; color: #334155; }
-  .accordion { background: white; border-radius: 8px; margin-bottom: 10px; border: 1px solid #E2E8F0; overflow: hidden; }
-  .accordion-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: #334155; transition: background 0.2s; }
-  .accordion-header:hover { background: #F8FAFC; }
-  .accordion-header::before { content: "🌍"; font-size: 16px; }
-  .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #F8FAFC; }
-  .accordion-content-inner { padding: 0 20px 20px 20px; font-size: 14px; color: #475569; line-height: 1.7; }
-  .accordion.active .accordion-content { max-height: 500px; }
-  .accordion.active .accordion-header { background: #F1F5F9; border-bottom: 1px solid #E2E8F0; }
+  /* 8 Colorful Learning & Safety Method Cards */
+  .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .m-card{border-radius:20px;padding:18px;position:relative;border:1.5px solid var(--bd);background:var(--bg);transition:transform 0.25s ease,box-shadow 0.25s ease;cursor:pointer;overflow:hidden}
+  .m-card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(15,23,42,0.12)}
+  .m-card:hover .m-art{transform:scale(1.12) rotate(-4deg)}
+  .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .m-pill{display:inline-block;background:var(--pill);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+  .m-art{font-size:30px;line-height:1;transition:transform 0.3s ease;user-select:none}
+  .m-card h3{font-size:16px;font-weight:800;color:#0F172A;margin-bottom:6px;line-height:1.3}
+  .m-card p{font-size:13.5px;color:#334155;line-height:1.5}
+  .m-tag{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--pill);background:rgba(255,255,255,.7);padding:3px 9px;border-radius:8px}
+
+  /* Modal Popup for Details */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:999;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+  .modal-overlay.show{display:flex}
+  .modal-box{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:popIn .2s ease}
+  @keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  .modal-close{position:absolute;right:14px;top:12px;border:none;background:#F1F5F9;color:#334155;width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer}
+  .modal-close:hover{background:#E2E8F0}
+  .modal-icon{font-size:34px;margin-bottom:8px}
+  .modal-box h3{font-size:20px;font-weight:800;color:#0F172A;margin-bottom:8px}
+  .modal-box p{font-size:14.5px;color:#475569;line-height:1.65}
+  .modal-note{margin-top:14px;background:#F8FAFC;border-left:4px solid #4F46E5;padding:10px 12px;border-radius:8px;font-size:13px;color:#334155}
+
+  /* FAQ Accordion */
+  .faq-section{margin-top:26px}
+  .faq-title{font-size:22px;font-weight:800;margin-bottom:14px;color:#0F172A}
+  .accordion{background:white;border-radius:12px;margin-bottom:10px;border:1px solid #E2E8F0;overflow:hidden}
+  .accordion-header{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#334155;transition:background 0.2s}
+  .accordion-header:hover{background:#F8FAFC}
+  .accordion-header::before{content:"🌍";font-size:16px}
+  .accordion-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease-out;background:#F8FAFC}
+  .accordion-content-inner{padding:0 20px 20px 20px;font-size:14px;color:#475569;line-height:1.7}
+  .accordion.active .accordion-content{max-height:500px}
+  .accordion.active .accordion-header{background:#F1F5F9;border-bottom:1px solid #E2E8F0}
 
   /* Fraud Box */
-  .fraud{background:#FFF1F2;border:1.5px solid #FECACA;border-radius:20px;padding:20px;margin-top:14px}
-  .fraud h3{color:#BE123C; margin-bottom: 5px;}
+  .fraud{background:#FFF1F2;border:1.5px solid #FECACA;border-radius:20px;padding:20px;margin-top:18px}
+  .fraud h3{color:#BE123C;margin-bottom:5px}
   .fraud p{font-size:15px;color:#475569;margin-top:6px}
   
   /* CTA */
   .cta{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:white;border-radius:22px;padding:24px;text-align:center;margin-top:20px}
   .cta h3{font-size:21px}
   .cta p{opacity:.9;font-size:14px;margin:8px 0 16px}
-  .btn{background:#22C55E;color:white;padding:14px 22px;border-radius:12px;display:inline-block;text-decoration:none;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.2); transition: all 0.3s;}
-  .btn:hover { transform: scale(1.05); background: #16A34A; }
+  .btn{background:#22C55E;color:white;padding:14px 22px;border-radius:12px;display:inline-block;text-decoration:none;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.2);transition:all 0.3s}
+  .btn:hover{transform:scale(1.05);background:#16A34A}
   
   /* Footer */
-  .footer{text-align:center;color:#94A3B8;font-size:12.5px;line-height:1.7;padding:18px 0 10px; margin-top: 20px;}
+  .footer{text-align:center;color:#94A3B8;font-size:12.5px;line-height:1.7;padding:18px 0 10px;margin-top:20px}
   .footer b{color:#334155}
 
   /* Mobile Responsive */
   @media(max-width:600px){
     .hello h1{font-size:26px}
-    .grid{grid-template-columns:1fr}
+    .grid,.method-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -91,17 +116,93 @@
 <div class="container">
 
   <div class="sec-title"><h2>Quick Access</h2></div>
+  <p class="sec-sub">Kisi bhi box par click karke puri jaankari dekhein.</p>
 
+  <!-- 6 Clickable Quick Access Cards -->
   <div class="grid">
-    <div class="card c1"><div class="icon">👤</div><b>Use a Nickname</b><p>Use Chhotu, Golu, Hero etc.</p><span class="arrow">›</span></div>
-    <div class="card c2"><div class="icon">📄</div><b>No Documents</b><p>We never ask for Aadhar / Photo</p><span class="arrow">›</span></div>
-    <div class="card c3"><div class="icon">🔒</div><b>Parent Control</b><p>Lock / Delete is in your hands</p><span class="arrow">›</span></div>
-    <div class="card c4"><div class="icon">✅</div><b>1 Days Delete</b><p>Complete data deletion in 1 days</p><span class="arrow">›</span></div>
-    <div class="card c5"><div class="icon">💬</div><b>No Tracking</b><p>We do not track your child</p><span class="arrow">›</span></div>
-    <div class="card c6"><div class="icon">⚠️</div><b>Avoid Fraud</b><p>Never pay on WhatsApp</p><span class="arrow">›</span></div>
+    <div class="card c1" onclick="openInfo('nickname')">
+      <div class="icon">👤</div><b>Use a Nickname</b><p>Use Chhotu, Golu, Hero etc.</p><span class="arrow">›</span>
+    </div>
+    <div class="card c2" onclick="openInfo('nodocs')">
+      <div class="icon">📄</div><b>No Documents</b><p>We never ask for Aadhar / Photo</p><span class="arrow">›</span>
+    </div>
+    <div class="card c3" onclick="openInfo('parentctrl')">
+      <div class="icon">🔒</div><b>Parent Control</b><p>Lock / Delete is in your hands</p><span class="arrow">›</span>
+    </div>
+    <div class="card c4" onclick="openInfo('delete1d')">
+      <div class="icon">✅</div><b>1 Day Delete</b><p>Complete data deletion within 24 hours</p><span class="arrow">›</span>
+    </div>
+    <div class="card c5" onclick="openInfo('notracking')">
+      <div class="icon">💬</div><b>No Tracking</b><p>We do not track your child</p><span class="arrow">›</span>
+    </div>
+    <div class="card c6" onclick="openInfo('avoidfraud')">
+      <div class="icon">⚠️</div><b>Avoid Fraud</b><p>Never pay on WhatsApp</p><span class="arrow">›</span>
+    </div>
   </div>
 
-  <!-- FAQ SECTION (Replaced Checklist) -->
+  <!-- 8 Colorful Cards: Why Parents Trust Clyxess AI -->
+  <div class="sec-title"><h2>How Your Child Actually Learns Here</h2></div>
+  <p class="sec-sub">Har parent ka sabse bada darr: "Kahin AI se copy-paste na seekh jaye." Yahan dekhein Clyxess AI kaise alag hai.</p>
+
+  <div class="method-grid">
+    <div class="m-card" style="--bg:#FFF7D6;--bd:#F3DF8A;--pill:#CA8A04" onclick="openInfo('questions')">
+      <div class="m-top"><span class="m-pill">01</span><span class="m-art">🤔</span></div>
+      <h3>Questions First, No Direct Answers</h3>
+      <p>AI seedha answer nahi deta. Pehle bachche se chhote sawaal poochta hai taaki woh khud sochkar jawab banaye.</p>
+      <span class="m-tag">No Copy-Paste</span>
+    </div>
+
+    <div class="m-card" style="--bg:#DCFCE7;--bd:#86EFAC;--pill:#16A34A" onclick="openInfo('coding')">
+      <div class="m-top"><span class="m-pill">02</span><span class="m-art">💻</span></div>
+      <h3>Coding & Real Logic</h3>
+      <p>Sirf code copy karna nahi—step-by-step logic, debugging aur real problem-solving sikhaya jaata hai.</p>
+      <span class="m-tag">Coding Lab</span>
+    </div>
+
+    <div class="m-card" style="--bg:#E0F2FE;--bd:#7DD3FC;--pill:#0284C7" onclick="openInfo('ailearn')">
+      <div class="m-top"><span class="m-pill">03</span><span class="m-art">🤖</span></div>
+      <h3>AI Basics & Responsible Use</h3>
+      <p>Bachcha samajhta hai AI kaise kaam karta hai, sahi prompt kaise likhein aur AI ka smart, safe use kaise karein.</p>
+      <span class="m-tag">AI Literacy</span>
+    </div>
+
+    <div class="m-card" style="--bg:#F3E8FF;--bd:#D8B4FE;--pill:#7C3AED" onclick="openInfo('math')">
+      <div class="m-top"><span class="m-pill">04</span><span class="m-art">📐</span></div>
+      <h3>Maths With Clear Concepts</h3>
+      <p>Formula ratne ke bajay "kyun aur kaise" samjhaya jaata hai taaki exam aur real life dono mein confidence aaye.</p>
+      <span class="m-tag">First Principles</span>
+    </div>
+
+    <div class="m-card" style="--bg:#FFE4E6;--bd:#FDA4AF;--pill:#E11D48" onclick="openInfo('dsml')">
+      <div class="m-top"><span class="m-pill">05</span><span class="m-art">📊</span></div>
+      <h3>Data Science & ML Mindset</h3>
+      <p>Patterns dekhna, data compare karna aur experiment karke seekhne ki aadat age-appropriate tareeke se banti hai.</p>
+      <span class="m-tag">Future Skills</span>
+    </div>
+
+    <div class="m-card" style="--bg:#FFEDD5;--bd:#FDBA74;--pill:#EA580C" onclick="openInfo('homework')">
+      <div class="m-top"><span class="m-pill">06</span><span class="m-art">🧠</span></div>
+      <h3>Safe From Homework Cheating</h3>
+      <p>Ratta ya blind copy-paste ke bajay guidance aur hints milte hain—asli mehnat bachche ke dimaag ki hoti hai.</p>
+      <span class="m-tag">Think First</span>
+    </div>
+
+    <div class="m-card" style="--bg:#E0E7FF;--bd:#A5B4FC;--pill:#4F46E5" onclick="openInfo('noads')">
+      <div class="m-top"><span class="m-pill">07</span><span class="m-art">🛡️</span></div>
+      <h3>Zero Ads & Safe Environment</h3>
+      <p>Koi pop-up ads nahi, koi external chat room nahi, aur koi unverified social media distraction nahi.</p>
+      <span class="m-tag">100% Focus</span>
+    </div>
+
+    <div class="m-card" style="--bg:#CCFBF1;--bd:#5EEAD4;--pill:#0D9488" onclick="openInfo('finance')">
+      <div class="m-top"><span class="m-pill">08</span><span class="m-art">🌱</span></div>
+      <h3>Finance & Life Thinking</h3>
+      <p>Padhai ke saath saving, decision-making aur critical thinking jaise practical skills bhi simple bhasha mein.</p>
+      <span class="m-tag">Real World</span>
+    </div>
+  </div>
+
+  <!-- FAQ SECTION -->
   <div class="faq-section">
     <div class="faq-title">Our FAQ</div>
     
@@ -109,7 +210,7 @@
       <div class="accordion-header" onclick="toggleAccordion(this)">What is Clyxess AI?</div>
       <div class="accordion-content">
         <div class="accordion-content-inner">
-          Clyxess AI is a safe, artificial intelligence education platform designed for children. It helps kids learn coding, clear doubts, and develop skills in a secure environment controlled by parents.
+          Clyxess AI is a safe artificial intelligence education platform designed for students. It helps kids learn coding, AI basics, math, data science concepts, and critical thinking in a parent-controlled environment.
         </div>
       </div>
     </div>
@@ -145,7 +246,7 @@
       <div class="accordion-header" onclick="toggleAccordion(this)">How do I delete my child's account?</div>
       <div class="accordion-content">
         <div class="accordion-content-inner">
-          You have complete control. You can delete the account from your dashboard at any time, or simply click the WhatsApp button below. All data will be permanently deleted within 7 days.
+          You have complete control. You can delete the account from your dashboard at any time, or click the WhatsApp button below. All active data will be permanently deleted within 24 hours.
         </div>
       </div>
     </div>
@@ -168,8 +269,8 @@
 
   <!-- CTA -->
   <div class="cta">
-    <h3>Want to Delete? Fully Deleted in 1 Days.</h3>
-    <p>Tap the button below, WhatsApp will open. Just send the message. We will permanently delete all your data within 7 days.</p>
+    <h3>Want to Delete? Fully Deleted in 1 Day.</h3>
+    <p>Tap the button below, WhatsApp will open. Just send the message. We will permanently delete your account data within 24 hours.</p>
     <a class="btn" href="https://wa.me/917647996793?text=Hello%20Clyxess%20AI%2C%20I%20want%20to%20DELETE%20my%20account">💬 Request Delete on WhatsApp - 7647996793</a>
     <p style="font-size:12px;margin-top:10px;opacity:.8">Or simply type: "Please delete my account"</p>
   </div>
@@ -183,16 +284,125 @@
 
 </div>
 
+<!-- Popup Modal -->
+<div class="modal-overlay" id="infoModal" onclick="if(event.target===this)closeInfo()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeInfo()">×</button>
+    <div class="modal-icon" id="mIcon">ℹ️</div>
+    <h3 id="mTitle">Title</h3>
+    <p id="mBody">Description</p>
+    <div class="modal-note" id="mNote">Note</div>
+  </div>
+</div>
+
 <script>
-  // Accordion Toggle Function
+  const INFO_DATA = {
+    nickname: {
+      icon: "👤",
+      title: "Use a Nickname",
+      body: "Bachchon ki real identity safe rakhne ke liye hum suggest karte hain ki aap unka real name ya surname mat dalein. Chhotu, Golu, Hero jaisa koi bhi nickname use karein.",
+      note: "Real identity privacy ke liye nickname sabse safe option hai."
+    },
+    nodocs: {
+      icon: "📄",
+      title: "No Documents Required",
+      body: "Sign-up ya padhai ke liye hum kabhi bhi Aadhar, PAN, school ID card, ya photo nahi maangte. Sirf login ke liye email aur password chahiye.",
+      note: "Agar koi document maange toh woh official Clyxess AI nahi hai."
+    },
+    parentctrl: {
+      icon: "🔒",
+      title: "Full Parent Control",
+      body: "Account ka access, lock aur delete karna poori tarah parents ke haath mein hai. Aap jab chahein dashboard ya support ke zariye account band kar sakte hain.",
+      note: "Parents ke bina koi extra personal detail store nahi ki jaati."
+    },
+    delete1d: {
+      icon: "✅",
+      title: "1 Day Delete (Within 24 Hours)",
+      body: "Permanent deletion request karne ke baad aapka active account data 24 hours ke andar delete kar diya jaata hai (sirf basic trial-abuse check record ko chhodkar).",
+      note: "My Plan page se ya neeche diye gaye WhatsApp button se request kar sakte hain."
+    },
+    notracking: {
+      icon: "💬",
+      title: "Strict No Tracking",
+      body: "Hum aapke bachche ki location, phone activity ya app ke bahar ki browsing track nahi karte. Data kisi third-party advertiser ko nahi diya jaata.",
+      note: "Yeh platform sirf safe learning ke liye banaya gaya hai."
+    },
+    avoidfraud: {
+      icon: "⚠️",
+      title: "Avoid Payment Fraud",
+      body: "Clyxess AI kabhi bhi WhatsApp, phone call ya random QR code par payment nahi maangta. Subscription sirf official website checkout page par hi hota hai.",
+      note: "Agar koi WhatsApp par paise maange toh turant block karein."
+    },
+    questions: {
+      icon: "🤔",
+      title: "Questions First, No Direct Answers",
+      body: "Jab bachcha koi mushkil sawaal poochta hai, toh AI seedha final answer nahi deta. Woh pehle chhote hint aur sawaal poochta hai taaki bachcha khud sochkar samjhe.",
+      note: "Isse ratta aur blind copy-paste ki aadat nahi padti."
+    },
+    coding: {
+      icon: "💻",
+      title: "Coding & Real Logic",
+      body: "Bachcha sirf code copy-paste karna nahi seekhta, balki logic banana, galti pakadna (debugging), aur apna chhota project sochna seekhta hai.",
+      note: "Strong foundation future tech skills ke liye."
+    },
+    ailearn: {
+      icon: "🤖",
+      title: "AI Basics & Responsible Use",
+      body: "AI kya hai, kaise kaam karta hai, uski limits kya hain, aur sahi prompt kaise likhte hain—yeh sab simple English aur Hindi mein sikhaya jaata hai.",
+      note: "Responsible AI use aaj ke samay ki zaroorat hai."
+    },
+    math: {
+      icon: "📐",
+      title: "Maths With Clear Concepts",
+      body: "Har formula aur step ke peeche ka logic clear kiya jaata hai. Bachcha sirf answer yaad nahi karta, balki method samajhta hai.",
+      note: "First-principles learning approach."
+    },
+    dsml: {
+      icon: "📊",
+      title: "Data Science & ML Mindset",
+      body: "Simple examples ke zariye data dekhna, patterns samajhna aur logical decisions lena sikhaya jaata hai—taaki bachcha future-ready bane.",
+      note: "Age-appropriate aur practical learning."
+    },
+    homework: {
+      icon: "🧠",
+      title: "Safe From Homework Cheating",
+      body: "Homework ke waqt AI tutor ki tarah help karta hai—step-by-step guide karta hai, poora homework chaapkar nahi deta.",
+      note: "Parent ki sabse badi chinta ka seedha solution."
+    },
+    noads: {
+      icon: "🛡️",
+      title: "Zero Ads & Safe Environment",
+      body: "Learning screen par koi distracting ads, external chat rooms ya random links nahi hote. Bachcha bina bhatke padhai par focus karta hai.",
+      note: "Clean, safe aur distraction-free space."
+    },
+    finance: {
+      icon: "🌱",
+      title: "Finance & Life Thinking",
+      body: "School subjects ke saath saving, smart choices aur critical thinking jaise practical concepts bhi simple language mein cover kiye jaate hain.",
+      note: "Sirf marks nahi, real life skills bhi."
+    }
+  };
+
+  function openInfo(key) {
+    const item = INFO_DATA[key];
+    if (!item) return;
+    document.getElementById("mIcon").textContent = item.icon;
+    document.getElementById("mTitle").textContent = item.title;
+    document.getElementById("mBody").textContent = item.body;
+    document.getElementById("mNote").textContent = item.note;
+    document.getElementById("infoModal").classList.add("show");
+  }
+
+  function closeInfo() {
+    document.getElementById("infoModal").classList.remove("show");
+  }
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeInfo();
+  });
+
   function toggleAccordion(element) {
-    // Agar kisi doosre accordion ko band karna hai toh yeh logic use karein
-    // document.querySelectorAll('.accordion').forEach(acc => {
-    //   if (acc !== element.parentElement) acc.classList.remove('active');
-    // });
-    
-    // Current accordion ko open/close karein
-    element.parentElement.classList.toggle('active');
+    element.parentElement.classList.toggle("active");
   }
 </script>
 </body>
