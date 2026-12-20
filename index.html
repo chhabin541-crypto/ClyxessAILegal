@@ -11,6 +11,9 @@
         h3 { color: #111; margin-top: 20px; }
         p, li { font-size: 15px; }
         ul { margin-left: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table th, table td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+        table th { background: #f9fafb; }
         .contact-box { background: #f9fafb; padding: 25px; border-left: 5px solid #000; margin-top: 40px; border-radius: 4px; }
         .contact-box p { margin: 6px 0; }
         .highlight-black { color: #000; font-weight: bold; font-size: 17px; }
@@ -20,101 +23,102 @@
 </head>
 <body>
     <h1>Privacy Policy for Clyxess AI</h1>
-    <p><strong>Last updated:</strong> December 16, 2026</p>
-    <p><strong>Effective Date:</strong> December 16, 2026</p>
+    <p><strong>Last updated:</strong> December 20, 2026</p>
+    <p><strong>Effective Date:</strong> December 20, 2026</p>
 
-    <p>Clyxess AI ("Company", "We", "Us", "Our") operates the Clyxess AI web application and associated learning services (collectively, the "Service"). We are committed to protecting your privacy and data security. This Privacy Policy explains how we collect, use, store, and delete information when you use our Service.</p>
+    <p>Clyxess AI (Powered Learning Education Ecosystem; "Company", "We", "Us", "Our") operates the Clyxess AI web application, learning modules, document tools, and billing features (collectively, the "Service"). Protecting your privacy and safeguarding student and guardian information are foundational to how we build. This Privacy Policy explains what data we collect, why we process it, how long we retain it, how we protect it, and how you can exercise your rights.</p>
 
-    <h2>1. Information We Collect</h2>
+    <h2>1. Scope and Policy Alignment</h2>
+    <p>This Privacy Policy applies to all visitors, parents/guardians, and authenticated users accessing Clyxess AI. It works alongside our <a href="terms.html">Terms of Service</a>, <a href="cookie-policy.html">Cookie Policy</a>, and <a href="refunds-cancellation.html">Refund and Cancellation Policy</a>. Subscription pricing, cancellation mechanics, and refund rules are governed strictly by those documents rather than restated here.</p>
+
+    <h2>2. Information We Collect</h2>
     <p><strong>A) Information You Provide Directly:</strong></p>
     <ul>
-        <li><strong>Authentication Data:</strong> When you sign in, we collect your name, email address, profile details, and authentication identifiers via Supabase Auth for account access and security.</li>
-        <li><strong>User Content:</strong> Prompts, questions, study materials, uploaded files, and feedback you submit while using the Service.</li>
-        <li><strong>Subscription &amp; Billing Records:</strong> Plan selection, subscription status, payment references, and refund request details managed on your account.</li>
-        <li><strong>Support Communications:</strong> Emails and messages you send to our support team.</li>
+        <li><strong>Authentication & Profile Data:</strong> Name, email address, account identifiers, and sign-in metadata processed via Supabase Auth to verify identity and prevent unauthorized access.</li>
+        <li><strong>Learning Inputs & User Content:</strong> Prompts, questions, handwritten note summaries, project outlines, uploaded files, and feedback submitted inside study workflows.</li>
+        <li><strong>Subscription & Billing Records:</strong> Selected plan tier (such as <strong>SCHOLAR</strong> or <strong>SCHOLAR PLUS</strong>), subscription status, start/expiry timestamps, invoice references, and refund request entries visible in <strong>My Plan</strong>.</li>
+        <li><strong>Support Communications:</strong> Emails, cancellation notes, and troubleshooting messages sent to our support inbox.</li>
     </ul>
-    <p><strong>B) Automatically Collected Data:</strong></p>
+    <p><strong>B) Automatically Collected Technical Data:</strong></p>
     <ul>
-        <li>Device type, browser metadata, IP address, session logs, and usage analytics required to operate and protect the application.</li>
-        <li>Essential session cookies/tokens needed to keep authenticated sessions active and prevent misuse.</li>
-    </ul>
-
-    <h2>2. How We Use Your Information</h2>
-    <ul>
-        <li>To provide, maintain, and personalize learning features and account lifecycle tools (including <strong>My Plan</strong>).</li>
-        <li>To authenticate users and enforce row-level data isolation per account.</li>
-        <li>To generate AI responses and search results via configured service providers such as Groq and Tavily.</li>
-        <li>To manage trials, subscriptions, cancellations, and refund requests.</li>
-        <li>To detect abuse, prevent trial re-use after account deletion, and comply with applicable Indian laws.</li>
+        <li>Browser type, operating system, device class, approximate IP-derived region, request logs, and stability diagnostics required to keep sessions secure.</li>
+        <li>Essential session tokens, query parameters, and browser storage values used to maintain authenticated state and prevent abuse.</li>
     </ul>
 
-    <h2>3. Third-Party Service Providers &amp; Data Processors</h2>
-    <p>We do not sell personal data. We share data only with service providers necessary to run the Service:</p>
+    <h2>3. How We Use Your Information</h2>
     <ul>
-        <li><strong>Supabase:</strong> Authentication and database hosting with access controls and encryption.</li>
-        <li><strong>Groq &amp; AI Inference Providers:</strong> Processing prompts and learning queries to generate responses.</li>
-        <li><strong>Tavily:</strong> Retrieving web search results when search-enabled features are used.</li>
-        <li><strong>Razorpay:</strong> Processing subscription payments and refunds. Payment card/UPI credentials are handled by Razorpay in accordance with its policies and PCI-DSS standards.</li>
+        <li>To authenticate accounts, enforce per-user access boundaries, and deliver <strong>My Plan</strong> billing and receipt generation.</li>
+        <li>To generate explanations, revision sheets, project drafts, and search-assisted answers across learning tabs.</li>
+        <li>To track trial eligibility, subscription lifecycles, cancellations, and logged refund requests.</li>
+        <li>To detect security anomalies, rate-limit abuse, maintain uptime, and comply with applicable laws.</li>
+        <li>To respond to support inquiries and send essential account/deletion confirmations.</li>
     </ul>
 
-    <h2>4. Data Security</h2>
-    <p>We use industry-standard safeguards including HTTPS/TLS encryption in transit, restricted database access policies, and environment-based secrets management. However, no internet transmission or storage system can be guaranteed to be 100% immune from risk.</p>
+    <h2>4. Third-Party Processors and Data Roles</h2>
+    <p>We do not sell personal data. We engage specialized infrastructure and AI processors strictly to operate the Service:</p>
+    <table>
+        <tr><th>Processor</th><th>Role</th><th>Data Handled</th></tr>
+        <tr><td><strong>Supabase</strong></td><td>Authentication & Database</td><td>Account identifiers, subscription records, refund request logs, trial-usage flags</td></tr>
+        <tr><td><strong>Razorpay</strong></td><td>Payment Gateway</td><td>Checkout transactions, payment references, refund payouts (card/UPI handled per Razorpay/PCI standards)</td></tr>
+        <tr><td><strong>Groq & LLM Providers</strong></td><td>AI Inference</td><td>Prompts, learning queries, and study context required to generate responses</td></tr>
+        <tr><td><strong>Tavily</strong></td><td>Web Search API</td><td>Search queries when live source-linked retrieval is triggered</td></tr>
+    </table>
 
-    <h2>5. Data Retention</h2>
-    <p>We keep account and learning records while your account remains active or as needed to provide the Service. Prompts and study history may be retained for up to 12 months unless deleted earlier or unless restricted by law.</p>
+    <h2>5. Data Security Safeguards</h2>
+    <p>We protect data using HTTPS/TLS encryption in transit, restricted database policies, environment-isolated secrets, and session controls. While we take reasonable technical and organizational measures, no internet transmission or cloud database can guarantee absolute immunity from every threat.</p>
 
-    <h2>6. No Sale of Personal Data</h2>
-    <p>Clyxess AI does not sell, rent, or trade user or student personal data to third-party advertisers or data brokers.</p>
-
-    <h2>7. Cookies and Session Storage</h2>
-    <p>We use essential authentication and session mechanisms so you stay signed in and your account actions work reliably. We do not use third-party ad-tracking cookies.</p>
-
-    <h2>8. Children's Privacy &amp; Parent / Guardian Control</h2>
-    <p>Clyxess AI is designed for educational use under parent or legal guardian supervision (18+ for account billing and management):</p>
+    <h2>6. Data Retention Lifecycle</h2>
     <ul>
-        <li>Parents/guardians can review plan status, manage subscriptions, and request refunds from <strong>My Plan</strong>.</li>
-        <li>If an unauthorized account is created without proper guardian permission, contact us so we can review and remove it.</li>
+        <li><strong>Active Account & Billing Records:</strong> Retained while your account is active or required for audit, support, and legal compliance.</li>
+        <li><strong>Learning History & Prompts:</strong> Retained for up to 12 months unless removed earlier by user action or system cleanup.</li>
+        <li><strong>Minimal Abuse-Prevention Records:</strong> Trial-usage indicators may be retained after account deletion to enforce one-trial-per-email rules.</li>
     </ul>
 
-    <h2>8A. Account Deletion &amp; Free Trial Persistence</h2>
-    <p>You can permanently delete your account from the <strong>My Plan</strong> page:</p>
+    <h2>7. No Sale of Personal Data or Ad Profiling</h2>
+    <p>Clyxess AI does not sell, rent, trade, or broker personal or student data to third-party advertisers, data brokers, or unrelated marketing networks.</p>
+
+    <h2>8. Cookies and Local Storage</h2>
+    <p>We rely primarily on strictly necessary authentication tokens, session state, and preference storage so your dashboard loads properly. We do not deploy third-party advertising trackers; see our <a href="cookie-policy.html">Cookie Policy</a> for full details.</p>
+
+    <h2>9. Children's Privacy and Parent / Guardian Control (18+)</h2>
+    <p>Account ownership, checkout, cancellation, and deletion controls are intended for parents or legal guardians aged 18 or older. Guardians can inspect active plans, download PDF receipts, raise refund requests, and initiate deletion from <strong>My Plan</strong>. If an unauthorized account was created without guardian consent, contact us immediately for review and removal.</p>
+
+    <h2>10. Account Deletion, Export, and Free Trial Persistence</h2>
+    <p>You can trigger permanent account deletion directly from the <strong>My Plan</strong> dashboard after typing the required confirmation:</p>
     <ul>
-        <li><strong>What Gets Deleted:</strong> Permanent account deletion removes your subscription record, payment history, and refund request records from our active tables.</li>
-        <li><strong>Free Trial Persistence:</strong> To prevent repeated free-trial abuse, your trial-usage record associated with your email is retained so a used 24-hour free trial is not re-granted if you sign up or log in again with the same email.</li>
-        <li><strong>Support Option:</strong> If you need help with deletion or account data, email <a href="mailto:support.clyxessai@gmail.com">support.clyxessai@gmail.com</a> with your registered email address.</li>
+        <li><strong>Deleted Records:</strong> Active subscription rows, payment history entries, and refund request logs tied to the account are removed from active tables (subject to any legal/processor retention).</li>
+        <li><strong>Trial-Usage Persistence:</strong> A minimal trial-used flag associated with the email remains recorded so deleted accounts cannot repeatedly claim free trials.</li>
+        <li><strong>Assisted Requests:</strong> If you cannot access your session, email <a href="mailto:support.clyxessai@gmail.com">support.clyxessai@gmail.com</a> from your registered email address.</li>
     </ul>
     <div class="note-box">
-        <p><strong>How to Delete from My Plan:</strong> Open <strong>My Plan</strong>, select the permanent account deletion option, and confirm. Subscription, payment, and refund records are removed upon deletion, while trial-usage history remains recorded for trial eligibility enforcement.</p>
+        <p><strong>Receipt & Confirmation Tip:</strong> Download your PDF invoice from <strong>My Plan</strong> before deleting an account if you need personal records for tax or household bookkeeping.</p>
     </div>
 
-    <h2>9. Your Privacy Rights</h2>
-    <p>Subject to applicable laws (including India's Digital Personal Data Protection Act, 2023), you may request access to your account information, ask for corrections, withdraw consent, or contact us with privacy concerns at <a href="mailto:support.clyxessai@gmail.com">support.clyxessai@gmail.com</a>.</p>
+    <h2>11. Your Privacy Rights (DPDP Act, 2023 & Applicable Law)</h2>
+    <p>Subject to applicable Indian law—including the Digital Personal Data Protection Act, 2023—you may request access to your account summary, ask for correction of inaccurate profile details, withdraw consent for optional communications, or lodge a privacy concern via <a href="mailto:support.clyxessai@gmail.com">support.clyxessai@gmail.com</a>.</p>
 
-    <h2>10. AI Disclaimer &amp; Limitation of Liability</h2>
-    <p>AI-generated responses may occasionally be incomplete or inaccurate, so users should verify important study details independently. To the fullest extent permitted by law, Clyxess AI provides the Service on an "as is" and "as available" basis and is not liable for indirect or consequential damages; aggregate liability is capped at the amount paid in the preceding 12 months or INR 10,000, whichever is lower.</p>
+    <h2>12. Cross-Border Cloud Hosting</h2>
+    <p>Cloud databases, APIs, and AI inference endpoints may operate in India or other regions where our infrastructure vendors maintain servers, subject to contractual and technical safeguards.</p>
 
-    <h2>11. Dispute Resolution Before Chargebacks</h2>
-    <p>Please contact <a href="mailto:support.clyxessai@gmail.com">support.clyxessai@gmail.com</a> first regarding any billing or privacy concern so we can address it directly.</p>
+    <h2>13. AI Output Limitations and Liability</h2>
+    <p>AI-generated responses are educational aids and may contain inaccuracies; always verify academic facts independently. To the fullest extent permitted by law, the Service is provided "as is" and "as available," and aggregate liability is capped at amounts paid in the preceding 12 months or INR 10,000, whichever is lower.</p>
 
-    <h2>12. International Data Storage</h2>
-    <p>Data may be stored and processed on cloud infrastructure (such as Supabase) located in India or other regions where our service providers operate.</p>
+    <h2>14. Good-Faith Resolution Before Chargebacks</h2>
+    <p>Please reach out to <a href="mailto:support.clyxessai@gmail.com">support.clyxessai@gmail.com</a> first regarding billing or privacy disputes so we can investigate and resolve them transparently.</p>
 
-    <h2>13. Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy periodically and revise the <strong>Last updated</strong> date on this page when changes are published.</p>
-
-    <h2>14. Governing Law and Jurisdiction</h2>
-    <p>This Privacy Policy is governed by the laws of India, subject to the jurisdiction of courts in Indore, Madhya Pradesh, India.</p>
+    <h2>15. Policy Updates and Governing Law</h2>
+    <p>We may revise this Privacy Policy periodically and update the <strong>Last updated</strong> date above. This policy is governed by the laws of India, subject to the jurisdiction of courts in Indore, Madhya Pradesh, India.</p>
 
     <div class="contact-box">
-        <p class="highlight-black">For privacy questions or requests, contact us at:</p>
+        <p class="highlight-black">For privacy questions, data requests, or grievances, contact us at:</p>
         <p><strong>Controller:</strong> Clyxess AI</p>
         <p><strong>Email:</strong> support.clyxessai@gmail.com</p>
         <p><strong>Phone:</strong> +91 7647996793</p>
-        <p><strong>Address:</strong> Clyxess AI, Shankar Nagar Raipur CG 492004, India</p>
+        <p><strong>Address:</strong> Clyxess AI, Raipur 492004, India</p>
     </div>
 
     <div class="footer">
-        <p>&copy; 2026 Clyxess AI. All Rights Reserved.</p>
+        <p>© 2026 Clyxess AI. All Rights Reserved.</p>
     </div>
 </body>
 </html>
